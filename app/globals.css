@@ -1,0 +1,127 @@
+:root {
+  --font-family: 'Plus Jakarta Sans', sans-serif;
+  --second-family: 'Literata', sans-serif;
+  --third-family: 'Manrope', sans-serif;
+
+  --main: #163428;
+  --red: #ba1a1a;
+  --text: #424844;
+  --text-active: #1a1c1a;
+  --clear: #964824;
+  --placeholder: #727974;
+  --white: #fff;
+
+  --background-header: rgba(250, 249, 246, 0.8);
+  --background-main: #faf9f6;
+  --background-white: #fff;
+  --background-level-easy: #d4e9c4;
+  --background-level-medium: #fd9a6f;
+
+  --border-card: 1px solid #e5e2d9;
+  --border-filter: 1px solid #c1c8c3;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-md-plus: 18px;
+  --font-size-lg: 32px;
+  --font-size-hg: 48px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-style-italic: italic;
+
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0.04em;
+  --letter-spacing-wide: 0.05em;
+
+  --line-height-xs: 1.16667;
+  --line-height-sm: 1.25;
+  --line-height-md: 1.33333;
+  --line-height-lg: 1.42857;
+  --line-height-xl: 1.5;
+  --line-height-xxl: 1.55556;
+  --line-height-xxxl: 1.625;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-md);
+  color: var(--text);
+  background-color: var(--background-main);
+  line-height: var(--line-height-md);
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+ul {
+  list-style: none;
+}
+
+.container {
+  max-width: 375px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  outline: 1px solid red;
+  @media screen and (min-width: 768px) {
+    max-width: 768px;
+    padding-inline: 40px;
+  }
+  @media screen and (min-width: 1440px) {
+    max-width: 1440px;
+    padding-inline: 64px;
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

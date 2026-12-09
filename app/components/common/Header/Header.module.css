@@ -1,0 +1,84 @@
+.header {
+  backdrop-filter: blur(12px);
+  background-color: rgba(250, 249, 246, 0.8);
+  border-bottom: 1px solid #c1c8c3;
+}
+.headerContainer {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 16px;
+  align-items: center;
+  @media screen and (min-width: 768px) {
+    padding-block: 14px;
+  }
+}
+.accList {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.accLogIn {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.33333;
+  letter-spacing: 0.06em;
+  color: #1a1c1a;
+  white-space: nowrap;
+  @media screen and (min-width: 768px) {
+    font-size: 14px;
+    line-height: 1.42857;
+    letter-spacing: 0.05em;
+  }
+}
+
+.accSignUp {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: 8px 24px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.33333;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: #fff;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  background-color: #163428;
+  @media screen and (min-width: 768px) {
+    font-size: 14px;
+    line-height: 1.42857;
+    letter-spacing: 0.05em;
+  }
+}
+.nav {
+  display: none;
+  @media screen and (min-width: 768px) {
+    display: block;
+  }
+}
+@media screen and (min-width: 768px) {
+  .navList {
+    display: flex;
+    gap: 32px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .navLink {
+    padding-block: 4px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #163428;
+    border-bottom: 2px solid #163428;
+  }
+}
+
+@media screen and (min-width: 768px) {
+}
+@media screen and (min-width: 1440px) {
+}
