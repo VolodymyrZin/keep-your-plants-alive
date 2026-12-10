@@ -1,10 +1,11 @@
-import Image from 'next/image';
-import styles from './page.module.css';
-
-export default function Home() {
+import FeatureCards from './components/HomePage/FeatureCards/FeatureCards';
+import HeroBanner from './components/HomePage/HeroBanner/HeroBanner';
+import css from './page.module.css';
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}></main>
-    </div>
+    <main className={css.main}>      
+        <HeroBanner />
+        <FeatureCards />
+    </main>
   );
 }

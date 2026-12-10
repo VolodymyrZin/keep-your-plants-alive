@@ -1,0 +1,85 @@
+.heroSection {
+  min-height: 768px;
+  background-image: url('/images/hero-mob.avif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  @media screen and (min-width: 768px) {
+    background-image: url('/images/hero-tablet.avif');
+  }
+  @media screen and (min-width: 1440px) {
+    background-image: url('/images/hero-desk.avif');
+  }
+}
+.heroWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  @media screen and (min-width: 768px) {
+    max-width: 674px;
+  }
+  @media screen and (min-width: 1440px) {
+    margin-left: 56px;
+  }
+}
+.heroSection :global(.container) {
+  min-height: 768px;
+  display: flex;
+  align-items: center;
+}
+.heroTitle {
+  font-family: 'Literata', sans-serif;
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 1.16667;
+  letter-spacing: -0.02em;
+  color: #163428;
+  @media screen and (min-width: 768px) {
+    font-size: 64px;
+    line-height: 1.125;
+  }
+  @media screen and (min-width: 1440px) {
+  }
+}
+.heroText {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.55556;
+  color: #424844;
+  margin-bottom: 16px;
+  @media screen and (min-width: 768px) {
+    font-size: 24px;
+    line-height: 1.33333;
+  }
+  @media screen and (min-width: 1440px) {
+  }
+}
+.heroRef {
+  display: inline-block;
+  padding: 16px 40px;
+  box-shadow:
+    0 8px 10px -6px rgba(0, 0, 0, 0.1),
+    0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  background-color: #163428;
+  border-radius: 9999px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: #fff;
+  transition: background-color 0.3s ease-in-out;
+  @media screen and (min-width: 768px) {
+  }
+}
+
+.heroRef:hover,
+.heroRef:focus {
+  background-color: #255542;
+}
+.heroRef:active {
+  background-color: #163428;
+}
