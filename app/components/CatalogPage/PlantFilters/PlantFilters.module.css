@@ -1,0 +1,126 @@
+.plantFiltersSection {
+  background-color: #faf9f6;
+}
+.plantFiltersSection :global(.container) {
+  display: flex;
+  flex-direction: column;
+  /* gap: 48px; */
+}
+
+.filtersList {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.filtersItem {
+  position: relative;
+}
+.iconSearch {
+  position: absolute;
+  right: 15px;
+  top: 46px;
+}
+
+.plantFiltersLabel {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33333;
+  text-align: center;
+  color: #424844;
+
+  border: 1px solid #c1c8c3;
+  border-radius: 9999px;
+  padding-block: 6px;
+  padding-inline: 12px;
+  background-color: #f4f3f1;
+}
+.plantFiltersInput {
+  width: 100%;
+  border: 1px solid #c1c8c3;
+  border-radius: 12px;
+  padding-block: 13px 14px;
+  padding-inline: 16px;
+  background-color: #fff;
+}
+.plantFiltersInput::placeholder {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  color: #727974;
+}
+.fieldset {
+  border: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.plantFiltersName {
+  margin-bottom: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.42857;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #424844;
+}
+.plantFiltersName.search {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+.clearFiltersBtn {
+  display: flex;
+  gap: 8px;
+  border: none;
+  background-color: transparent;
+}
+.clearFiltersText {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.42857;
+  letter-spacing: 0.05em;
+
+  color: #964824;
+}
+.fieldset.sortBy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.plantFiltersLabel.sortBy {
+  border: none;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 0px;
+  padding-block: 0px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1a1c1a;
+}
+.filledIcon {
+  display: none;
+}
+.emptyIcon {
+  display: block;
+}
+.plantFiltersRadio.sortBy:checked ~ .plantFiltersLabel.sortBy .emptyIcon {
+  display: none;
+}
+.plantFiltersRadio.sortBy:checked ~ .plantFiltersLabel.sortBy .filledIcon {
+  display: block;
+}
+.filterValue.sortBy {
+  display: flex;
+}
+.plantFiltersRadio:focus-visible ~ .plantFiltersLabel {
+  outline: 2px solid #163428;
+  outline-offset: 3px;
+}
