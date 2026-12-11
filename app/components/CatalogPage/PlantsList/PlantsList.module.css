@@ -1,0 +1,70 @@
+.plantsList {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.plantsListItem {
+  border: 1px solid #e5e2d9;
+  border-radius: 24px;
+  background: #fff;
+  overflow: hidden;
+}
+.imageWrapper {
+  position: relative;
+}
+.difficultyBadge {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  border-radius: 9999px;
+  padding-block: 3px;
+  padding-inline: 12px;
+  background: #e9e8e5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33333;
+  color: #424844;
+}
+.plantInfo {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.plantInfoWrapper {
+  display: flex;
+  justify-content: space-between;
+}
+.plantTitle {
+  font-family: 'Literata', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.33333;
+  color: #163428;
+}
+.iconsWrapper {
+  display: flex;
+  gap: 8px;
+}
+.plantText {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #424844;
+  margin-bottom: 12px;
+}
+.plantDetails {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid rgba(193, 200, 195, 0.3);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.42857;
+  letter-spacing: 0.05em;
+  color: #424844;
+}

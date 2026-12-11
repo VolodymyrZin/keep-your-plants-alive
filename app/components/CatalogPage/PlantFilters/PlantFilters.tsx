@@ -9,7 +9,6 @@ export default function PlantFilters() {
   return (
     <section className={css.plantFiltersSection}>
       <div className="container">
-
         <form className={css.filtersForm}>
           <ul className={css.filtersList}>
             <li className={css.filtersItem}>
@@ -315,11 +314,6 @@ export default function PlantFilters() {
             </li>
           </ul>
         </form>
-        <ul>
-          <li></li>
-          <li></li>
-          <li></li>
-        </ul>
       </div>
     </section>
   );
