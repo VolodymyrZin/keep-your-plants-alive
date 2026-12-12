@@ -13,6 +13,10 @@
     flex-direction: row;
     justify-content: space-between;
     padding-inline: 0px;
+    padding-block: 24px;
+  }
+  @media screen and (min-width: 1440px) {
+    padding-block: 48px;
   }
 }
 @media screen and (min-width: 1440px) {

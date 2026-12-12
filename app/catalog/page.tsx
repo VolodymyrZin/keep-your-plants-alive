@@ -7,9 +7,13 @@ export default function CatalogPage() {
   return (
     <main className={css.main}>
       <CatalogIntro />
-      <PlantFilters />
-      <PlantList />
-      <Pagination />
+      <div className={css.catalogContent}>
+        <PlantFilters />
+        <div className={css.plantsContent}>
+          <PlantList />
+          <Pagination />
+        </div>
+      </div>
     </main>
   );
 }
