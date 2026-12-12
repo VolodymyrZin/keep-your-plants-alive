@@ -1,3 +1,6 @@
+.plantsListSection {
+  padding-bottom: 147px;
+}
 .plantsList {
   display: flex;
   flex-direction: column;

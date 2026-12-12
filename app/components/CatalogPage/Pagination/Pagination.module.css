@@ -1,0 +1,37 @@
+.paginationList {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.paginationItem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  &:first-child,
+  &:last-child {
+    border: 1px solid #c1c8c3;
+    border-radius: 9999px;
+  }
+}
+.paginationBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  border: 1px solid transparent;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  width: 40px;
+  height: 40px;
+  font-weight: 600;
+  font-size: 14px;
+
+  letter-spacing: 0.05em;
+  color: #424844;
+  &.activePage {
+    background-color: #163428;
+    line-height: 1.42857;
+    letter-spacing: 0.05em;
+    border-radius: 9999px;
+    color: #fff;
+  }
+}

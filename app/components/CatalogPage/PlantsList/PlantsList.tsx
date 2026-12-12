@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { IconArrowRight } from '@tabler/icons-react';
 export default function PlantsList() {
   return (
-    <section className={css.PlantsListSection}>
+    <section className={css.plantsListSection}>
       <div className="container">
         <ul className={css.plantsList}>
           <li className={css.plantsListItem}>
@@ -22,10 +22,10 @@ export default function PlantsList() {
               <div className={css.plantInfoWrapper}>
                 <h3 className={css.plantTitle}>Calathea</h3>
                 <div className={css.iconsWrapper}>
-                  <svg width={20} height={20}>
+                  <svg width={17} height={17}>
                     <use href="/sprite.svg#icon-full_sun" />
                   </svg>
-                  <svg width={20} height={20}>
+                  <svg width={17} height={17}>
                     <use href="/sprite.svg#icon-droplet" />
                   </svg>
                 </div>
@@ -53,10 +53,10 @@ export default function PlantsList() {
               <div className={css.plantInfoWrapper}>
                 <h3 className={css.plantTitle}>Calathea</h3>
                 <div className={css.iconsWrapper}>
-                  <svg width={20} height={20}>
+                  <svg width={17} height={17}>
                     <use href="/sprite.svg#icon-full_sun" />
                   </svg>
-                  <svg width={20} height={20}>
+                  <svg width={17} height={17}>
                     <use href="/sprite.svg#icon-droplet" />
                   </svg>
                 </div>
@@ -84,10 +84,10 @@ export default function PlantsList() {
               <div className={css.plantInfoWrapper}>
                 <h3 className={css.plantTitle}>Calathea</h3>
                 <div className={css.iconsWrapper}>
-                  <svg width={20} height={20}>
+                  <svg width={17} height={17}>
                     <use href="/sprite.svg#icon-full_sun" />
                   </svg>
-                  <svg width={20} height={20}>
+                  <svg width={17} height={17}>
                     <use href="/sprite.svg#icon-droplet" />
                   </svg>
                 </div>
