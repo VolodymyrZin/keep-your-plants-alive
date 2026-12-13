@@ -1,7 +1,7 @@
 .plantsListSection {
-  padding-bottom: 100px;
+  padding-bottom: 149px;
   @media screen and (min-width: 768px) {
-    padding-bottom: 80px;
+    padding-bottom: 125px;
   }
   @media screen and (min-width: 1440px) {
     padding-bottom: 43px;

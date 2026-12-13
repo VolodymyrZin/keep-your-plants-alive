@@ -1,4 +1,4 @@
-.main {
+.mainWrapper {
   padding-block: 48px;
   background-color: #faf9f6;
   display: flex;
@@ -11,11 +11,13 @@
     padding-block: 64px;
   }
 }
-@media screen and (min-width: 1440px) {
-  .catalogContent {
+.catalogContent {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  @media screen and (min-width: 1440px) {
     max-width: 1440px;
     margin-inline: auto;
-    display: flex;
-    gap: 48px;
+    flex-direction: row;
   }
 }

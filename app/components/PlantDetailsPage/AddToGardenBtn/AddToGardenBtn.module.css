@@ -1,0 +1,21 @@
+.AddToGardenBtnSection :global(.container) {
+  @media screen and (min-width: 1440px) {
+    padding-left: 0px;
+  }
+}
+.addMyGardenBtn {
+  border-radius: 9999px;
+  padding-block: 16px;
+  padding-inline: 32px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  background: #163428;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.42857;
+  letter-spacing: 0.05em;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

@@ -31,7 +31,7 @@ export default function PlantsList() {
                 </div>
               </div>
               <span className={css.plantText}>Calathea orbifolia</span>
-              <Link href={`/catalog/`} className={css.plantDetails}>
+              <Link href={`/catalog/1`} className={css.plantDetails}>
                 Intricate
                 <IconArrowRight stroke={2} />
               </Link>

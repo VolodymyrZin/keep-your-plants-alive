@@ -5,13 +5,15 @@ import PlantList from '../components/CatalogPage/PlantsList/PlantsList';
 import css from './page.module.css';
 export default function CatalogPage() {
   return (
-    <main className={css.main}>
-      <CatalogIntro />
-      <div className={css.catalogContent}>
-        <PlantFilters />
-        <div className={css.plantsContent}>
-          <PlantList />
-          <Pagination />
+    <main className={css.main} data-layout="catalog">
+      <div className={css.mainWrapper}>
+        <CatalogIntro />
+        <div className={css.catalogContent}>
+          <PlantFilters />
+          <div className={css.plantsContent}>
+            <PlantList />
+            <Pagination />
+          </div>
         </div>
       </div>
     </main>

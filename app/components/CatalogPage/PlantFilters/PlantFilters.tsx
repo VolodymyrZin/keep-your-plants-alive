@@ -44,7 +44,10 @@ export default function PlantFilters() {
                     defaultChecked
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
-                  <label htmlFor="any_light" className={css.plantFiltersLabel}>
+                  <label
+                    htmlFor="any_light"
+                    className={`${css.plantFiltersLabel} ${css.active}`}
+                  >
                     Any light
                   </label>
                 </div>
@@ -103,7 +106,7 @@ export default function PlantFilters() {
                   />
                   <label
                     htmlFor="any_frequency"
-                    className={css.plantFiltersLabel}
+                    className={`${css.plantFiltersLabel} ${css.active}`}
                   >
                     Any frequency
                   </label>
@@ -170,7 +173,10 @@ export default function PlantFilters() {
                     value=""
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
-                  <label htmlFor="any" className={css.plantFiltersLabel}>
+                  <label
+                    htmlFor="any"
+                    className={`${css.plantFiltersLabel} ${css.active}`}
+                  >
                     Any
                   </label>
                 </div>
@@ -218,7 +224,10 @@ export default function PlantFilters() {
                     value=""
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
-                  <label htmlFor="any_level" className={css.plantFiltersLabel}>
+                  <label
+                    htmlFor="any_level"
+                    className={`${css.plantFiltersLabel} ${css.active}`}
+                  >
                     Any level
                   </label>
                 </div>

@@ -38,8 +38,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body>
         <div className={css.layout}>
           <div className={css.layoutWrapper}>
-            <Header />
-            {children}
+            <div className={css.header}>
+              <Header />
+            </div>
+            <div className={css.content}>{children}</div>
           </div>
           <Footer />
         </div>

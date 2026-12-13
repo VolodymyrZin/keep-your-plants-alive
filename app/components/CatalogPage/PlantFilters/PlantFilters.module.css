@@ -32,7 +32,7 @@
   line-height: 1.33333;
   text-align: center;
   color: #424844;
-
+  cursor: pointer;
   border: 1px solid #c1c8c3;
   border-radius: 9999px;
   padding-block: 6px;
@@ -126,4 +126,17 @@
 .plantFiltersRadio:focus-visible ~ .plantFiltersLabel {
   outline: 2px solid #163428;
   outline-offset: 3px;
+}
+.active {
+  border: 1px solid #163428;
+  border-radius: 9999px;
+  padding-block: 6px;
+  padding-inline: 12px;
+  background-color: #163428;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33333;
+  text-align: center;
+  color: #fff;
 }

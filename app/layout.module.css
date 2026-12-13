@@ -10,14 +10,33 @@
     gap: 0px;
   }
 }
-@media screen and (min-width: 768px) {
-  .layoutWrapper {
-    display: flex;
-    flex-direction: column-reverse;
+
+.layoutWrapper {
+  display: grid;
+  grid-template-areas:
+    'header'
+    'content';
+  grid-template-columns: 1fr;
+  @media screen and (min-width: 768px) {
+    &:has([data-layout='catalog']) {
+      grid-template-areas:
+        'content'
+        'header';
+    }
+  }
+  @media screen and (min-width: 1440px) {
+    &:has([data-layout='catalog']) {
+      grid-template-areas:
+        'header'
+        'content';
+    }
   }
 }
-@media screen and (min-width: 1440px) {
-  .layoutWrapper {
-    flex-direction: column;
-  }
+
+.header {
+  grid-area: header;
+}
+
+.content {
+  grid-area: content;
 }
