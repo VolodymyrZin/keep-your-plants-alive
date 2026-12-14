@@ -1,0 +1,45 @@
+.plantBlockSection :global(.container) {
+  padding-inline: 9px;
+  @media screen and (min-width: 768px) {
+    padding-inline: 0px;
+  }
+}
+.imageWrapper {
+  overflow: hidden;
+  max-width: 357px;
+  height: 321px;
+  border-radius: 19px;
+  @media screen and (min-width: 768px) {
+    background-color: #d4e9c4;
+    max-width: 768px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+  }
+  @media screen and (min-width: 1440px) {
+    width: 631px;
+    height: 626px;
+    align-items: flex-end;
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+    border-bottom-left-radius: 19px;
+  }
+}
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  @media screen and (min-width: 768px) {
+    width: 372px;
+    height: 295px;
+    border-radius: 19px;
+  }
+  @media screen and (min-width: 1440px) {
+    width: 535px;
+    height: 590px;
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+  }
+}

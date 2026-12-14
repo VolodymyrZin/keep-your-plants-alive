@@ -4,7 +4,7 @@
   flex-direction: column;
   gap: 50px;
   @media screen and (min-width: 768px) {
-    padding-block: 48px 32px;
+    padding-block: 48px 80px;
   }
   @media screen and (min-width: 1440px) {
     padding-block: 64px 90px;

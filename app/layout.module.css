@@ -4,7 +4,7 @@
   min-height: 100vh;
   background-color: #faf9f6;
   @media screen and (min-width: 768px) {
-    gap: 48px;
+    gap: 0px;
   }
   @media screen and (min-width: 1440px) {
     gap: 0px;
@@ -12,12 +12,14 @@
 }
 
 .layoutWrapper {
+  flex: 1;
   display: grid;
   grid-template-areas:
     'header'
     'content';
   grid-template-columns: 1fr;
   @media screen and (min-width: 768px) {
+    grid-template-rows: auto 1fr;
     &:has([data-layout='catalog']) {
       grid-template-areas:
         'content'
@@ -39,4 +41,5 @@
 
 .content {
   grid-area: content;
+  min-height: 0;
 }

@@ -1,0 +1,26 @@
+.crossLinkSection :global(.container) {
+  display: flex;
+  justify-content: center;
+  @media screen and (min-width: 768px) {
+    padding-bottom: 0px;
+  }
+}
+.crossLinkText {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  color: #424844;
+  display: flex;
+  gap: 4px;
+  @media screen and (min-width: 768px) {
+    flex-direction: column;
+  }
+  @media screen and (min-width: 768px) {
+    flex-direction: row;
+  }
+}
+.crossLink {
+  color: #964824;
+}

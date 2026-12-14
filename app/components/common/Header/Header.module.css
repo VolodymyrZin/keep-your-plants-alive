@@ -3,6 +3,10 @@
   background-color: rgba(250, 249, 246, 0.8);
   border-bottom: 1px solid #c1c8c3;
   @media screen and (min-width: 768px) {
+    margin-bottom: 0px;
+  }
+  @media screen and (min-width: 1440px) {
+    margin-bottom: 0px;
   }
 }
 .headerContainer {
@@ -86,4 +90,15 @@
 @media screen and (min-width: 768px) {
 }
 @media screen and (min-width: 1440px) {
+}
+.imageWrapper {
+  overflow: hidden;
+  border: 2px solid #adcebd;
+  border-radius: 9999px;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+}
+.image {
+  width: 100%;
 }

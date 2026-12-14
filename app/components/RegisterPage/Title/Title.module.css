@@ -1,0 +1,36 @@
+.titleSection :global(.container) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  @media screen and (min-width: 1440px) {
+    padding-inline: 0px;
+  }
+}
+.title {
+  font-family: 'Literata', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.28571;
+  color: #163428;
+  max-width: 210px;
+  @media screen and (min-width: 768px) {
+    font-size: 32px;
+    line-height: 1.25;
+  }
+  @media screen and (min-width: 1440px) {
+    max-width: 100%;
+  }
+}
+.text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #424844;
+  max-width: 210px;
+  @media screen and (min-width: 768px) {
+  }
+  @media screen and (min-width: 768px) {
+    max-width: 100%;
+  }
+}

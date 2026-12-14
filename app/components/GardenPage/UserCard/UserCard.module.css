@@ -1,0 +1,131 @@
+.userCardSection :global(.container) {
+  padding-block: 48px;
+}
+.imageWrapper {
+  border: 1px solid #c1c8c3;
+  border-radius: 9999px;
+  width: 96px;
+  height: 96px;
+  background: #e9e8e5;
+  overflow: hidden;
+}
+.imageContent {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.iconWrapper {
+  position: absolute;
+  left: 180px;
+  bottom: 0px;
+  border-radius: 9999px;
+  width: 32px;
+  height: 32px;
+  background-color: #163428;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.userCardForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.userCardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.userCardFieldsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.userCardField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.userCardLabel {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.42857;
+  letter-spacing: 0.05em;
+  color: #424844;
+}
+.userCardInput {
+  border: 1px solid #727974;
+  padding-block: 8px;
+  padding-inline: 4px;
+  background-color: #f4f3f1;
+  &::placeholder {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    color: #c1c8c3;
+  }
+}
+.userCardText {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-style: italic;
+  font-size: 12px;
+  line-height: 1.33333;
+  color: #727974;
+}
+.statList {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 8px;
+  padding: 16px;
+  flex: 1;
+  &:first-child {
+    background-color: rgba(173, 206, 189, 0.3);
+  }
+  &:last-child {
+    background-color: rgba(255, 181, 151, 0.3);
+  }
+}
+.statNumber {
+  font-family: 'Literata', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+
+  color: #163428;
+}
+.statText {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33333;
+
+  color: #2d4b3e;
+}
+.saveChangesBtn {
+  border-radius: 9999px;
+  padding-block: 16px;
+  padding-inline: 40px;
+  background-color: #163428;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: #fff;
+  transition: background-color 0.3s ease-in-out;
+  &:hover,
+  &:focus {
+    background-color: #255542;
+  }
+  &:active {
+    background-color: #163428;
+  }
+}

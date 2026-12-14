@@ -1,0 +1,64 @@
+.loginFormSection :global(.container) {
+  padding-block: 40px;
+}
+.loginList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.loginItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+.loginItemInput {
+  border: 1px solid #c1c8c3;
+  border-radius: 12px;
+  padding: 16px;
+  background-color: #f4f3f1;
+  &::placeholder {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    color: rgba(114, 121, 116, 0.5);
+  }
+  &:nth-last-child(2) {
+    margin-bottom: 16px;
+  }
+}
+.inputIcon {
+  position: absolute;
+  top: 40px;
+  right: 21px;
+}
+.loginItemLabel {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.42857;
+  letter-spacing: 0.05em;
+  color: #1a1c1a;
+}
+.loginBtn {
+  box-shadow:
+    0 8px 10px -6px rgba(0, 0, 0, 0.1),
+    0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  border-radius: 9999px;
+  padding-block: 16px;
+  background-color: #163428;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: #fff;
+  transition: background-color 0.3s ease-in-out;
+  &:hover,
+  &:focus {
+    background-color: #255542;
+  }
+  &:active {
+    background-color: #163428;
+  }
+}

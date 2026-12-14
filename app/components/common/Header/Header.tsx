@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import Logo from '../Logo/Logo';
 import css from './Header.module.css';
 export default function Header() {
@@ -21,7 +22,7 @@ export default function Header() {
               </li>
             </ul>
           </nav>
-          <ul className={css.accList}>
+          {/* <ul className={css.accList}>
             <li className={css.accItem}>
               <Link href="/login" className={css.accLogIn}>
                 Log in
@@ -32,7 +33,16 @@ export default function Header() {
                 Sign up
               </Link>
             </li>
-          </ul>
+          </ul> */}
+          <div className={css.imageWrapper}>
+            <Image
+              src="/images/plant.avif"
+              width={40}
+              height={40}
+              alt="user photo"
+              className={css.image}
+            />
+          </div>
         </div>
       </div>
     </header>

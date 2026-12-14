@@ -1,0 +1,40 @@
+.main {
+  padding-block: 48px;
+  @media screen and (min-width: 768px) {
+    border: 1px solid rgba(193, 200, 195, 0.3);
+    margin-top: 48px;
+    margin-inline: auto;
+    border-radius: 32px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    max-width: 670px;
+    margin-bottom: 48px;
+  }
+  @media screen and (min-width: 1440px) {
+    display: flex;
+    max-width: 1312px;
+    margin-block: 64px;
+    margin-inline: auto;
+  }
+}
+.content {
+  padding-block: 64px;
+  max-width: 375px;
+  margin: 0 auto;
+  border: 1px solid rgba(193, 200, 195, 0.3);
+  border-radius: 32px;
+  background-color: #faf9f6;
+  @media screen and (min-width: 768px) {
+    max-width: 768px;
+    border: none;
+  }
+  @media screen and (min-width: 1440px) {
+    padding-top: 48px;
+    padding-bottom: 0px;
+    padding-inline: 128px 103px;
+    max-width: 1440px;
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+  }
+}
