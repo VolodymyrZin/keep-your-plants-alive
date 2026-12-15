@@ -1,0 +1,167 @@
+.myPlantsSection :global(.container) {
+  display: flex;
+  flex-direction: column;
+}
+.myPlantsHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-bottom: 1px solid #c1c8c3;
+  margin-bottom: 16px;
+}
+.myPlantsInfo {
+  display: flex;
+  justify-content: space-between;
+}
+.myPlantsTitle {
+  font-family: 'Literata', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.28571;
+  color: #163428;
+}
+.addPlantBtn {
+  border-radius: 9999px;
+  padding-block: 8px;
+  padding-inline: 16px;
+  background-color: #384a2f;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+
+  color: #a5b997;
+  transition: background-color 0.3s ease-in-out;
+  &:hover,
+  &:focus {
+    background-color: #255542;
+  }
+  &:active {
+    background-color: #163428;
+  }
+}
+.tabsFiltersList {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  gap: 15px;
+  @media screen and (min-width: 768px) {
+    justify-content: flex-start;
+  }
+}
+.tabBtn {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+
+  color: #163428;
+  border: none;
+  background-color: transparent;
+  border-bottom: 2px solid #163428;
+  padding-block: 0 8px;
+  padding-inline: 4px;
+}
+.plantDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+.plantDetailsInfo {
+  display: flex;
+  justify-content: space-between;
+}
+.myPlantsList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.myPlantsItem {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5e2d9;
+  border-radius: 24px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  background: #fff;
+  overflow: hidden;
+}
+.imgWrapper {
+  position: relative;
+  width: 100%;
+  height: 192px;
+  overflow: hidden;
+}
+.image {
+  object-fit: cover;
+}
+.namesWrapper {
+  display: flex;
+  flex-direction: column;
+}
+.commonName {
+  font-family: 'Literata', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #163428;
+}
+.scientificName {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-style: italic;
+  font-size: 12px;
+  line-height: 1.33333;
+  color: #727974;
+}
+.healthBadge {
+  border-radius: 9999px;
+  padding-block: 4px;
+  padding-inline: 12px;
+  background: #adcebd;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33333;
+  color: #012116;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.nextWateringWrapper {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-start;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #424844;
+}
+.markBtn {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #964824;
+  border: 1px solid #964824;
+  border-radius: 9999px;
+  padding-block: 10px;
+  padding-inline: 0;
+  background-color: transparent;
+  transition: background-color 0.3s ease-in-out;
+  &:hover,
+  &:focus {
+    border: 1px solid #255542;
+    color: #255542;
+  }
+  &:active {
+    border: 1px solid #727974;
+    color: #727974;
+  }
+  &.brown {
+    background-color: #964824;
+    color: #fff;
+  }
+}

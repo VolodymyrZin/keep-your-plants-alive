@@ -1,6 +1,6 @@
-import { IconEye } from '@tabler/icons-react';
 import css from './UserCard.module.css';
 import Image from 'next/image';
+import Link from 'next/link';
 export default function UserCard() {
   return (
     <section className={css.userCardSection}>
@@ -18,7 +18,16 @@ export default function UserCard() {
                     className={css.image}
                   />
                 </div>
-                <div className={css.iconWrapper}>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="visuallyHidden"
+                />
+                <button
+                  type="button"
+                  aria-label="Change avatar"
+                  className={css.iconWrapper}
+                >
                   <svg
                     width={11}
                     height={11}
@@ -27,7 +36,7 @@ export default function UserCard() {
                   >
                     <use href="sprite.svg#icon-pensil" />
                   </svg>
-                </div>
+                </button>
               </div>
             </div>
             <div className={css.userCardFieldsBlock}>
@@ -90,6 +99,12 @@ export default function UserCard() {
             save changes
           </button>
         </form>
+        <button type="button" className={css.logoutBtn}>
+          <svg width={20} height={20} className={css.logoutIcon}>
+            <use href="/sprite.svg#icon-logout" />
+          </svg>
+          Log out
+        </button>
       </div>
     </section>
   );

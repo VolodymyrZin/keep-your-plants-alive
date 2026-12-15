@@ -1,5 +1,4 @@
 .userCardSection :global(.container) {
-  padding-block: 48px;
 }
 .imageWrapper {
   border: 1px solid #c1c8c3;
@@ -16,8 +15,9 @@
 }
 .iconWrapper {
   position: absolute;
-  left: 180px;
-  bottom: 0px;
+  left: calc(50% + 20px);
+  bottom: 0;
+  border: none;
   border-radius: 9999px;
   width: 32px;
   height: 32px;
@@ -25,21 +25,32 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  @media screen and (min-width: 768px) {
+  }
 }
 .userCardForm {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  background-color: #fff;
+  border: 1px solid #c1c8c3;
+  border-radius: 12px;
+  padding: 16px;
 }
 .userCardInfo {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  @media screen and (min-width: 1440px) {
+    flex-direction: row-reverse;
+    gap: 64px;
+  }
 }
 .userCardFieldsBlock {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 100%;
 }
 .userCardField {
   display: flex;
@@ -128,4 +139,20 @@
   &:active {
     background-color: #163428;
   }
+}
+
+.logoutBtn {
+  margin: 8px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  background-color: transparent;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  color: #964824;
 }

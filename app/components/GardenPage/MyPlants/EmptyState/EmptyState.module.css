@@ -1,0 +1,52 @@
+.emptyStateWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 48px;
+  @media screen and (min-width: 1440px) {
+    padding-block: 64px;
+  }
+}
+.emptyStateTitle {
+  font-family: 'Literata', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.28571;
+  margin-bottom: 8px;
+  color: #163428;
+}
+.emptyStateText {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  color: #424844;
+  margin-bottom: 32px;
+}
+.addPlantBtn {
+  border-radius: 9999px;
+  padding-block: 16px;
+  padding-inline: 32px;
+  background-color: #163428;
+  box-shadow:
+    0 8px 10px -6px rgba(0, 0, 0, 0.1),
+    0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.42857;
+  letter-spacing: 0.05em;
+  color: #fff;
+  transition: background-color 0.3s ease-in-out;
+  &:hover,
+  &:focus {
+    background-color: #255542;
+  }
+  &:active {
+    background-color: #163428;
+  }
+}
+.emptyStateIcon {
+  margin-bottom: 24px;
+}

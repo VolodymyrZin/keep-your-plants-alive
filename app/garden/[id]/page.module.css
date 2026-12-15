@@ -1,0 +1,6 @@
+.main {
+  padding-block: 32px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
