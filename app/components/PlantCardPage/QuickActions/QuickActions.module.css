@@ -1,0 +1,79 @@
+.buttonList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  @media screen and (min-width: 768px) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+.buttonItem {
+  flex: 1;
+}
+.markWateredBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 12px;
+  padding-block: 16px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  background: #163428;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  color: #fff;
+  width: 100%;
+  transition: background-color 0.3s ease-in-out;
+  &:hover,
+  &:focus {
+    background-color: #255542;
+  }
+  &:active {
+    background-color: #163428;
+  }
+}
+
+.editInfoBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 2px solid #964824;
+  border-radius: 12px;
+  padding-block: 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #964824;
+  background-color: transparent;
+  width: 100%;
+}
+.removePlantBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 12px;
+  padding-block: 16px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  background: #163428;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  color: #fff;
+  width: 100%;
+  transition: background-color 0.3s ease-in-out;
+  &:hover,
+  &:focus {
+    background-color: #255542;
+  }
+  &:active {
+    background-color: #163428;
+  }
+}

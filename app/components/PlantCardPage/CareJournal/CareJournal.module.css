@@ -1,0 +1,102 @@
+.careJournalSection :global(.container) {
+  padding-block: 20px 16px;
+}
+.addEntryBtn {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  color: #163428;
+  border: none;
+  background-color: transparent;
+}
+.careTitle {
+  font-family: 'Literata', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.33333;
+  color: #163428;
+}
+.careList {
+  padding-top: 32px;
+}
+.careItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 8px;
+  border-bottom: 1px solid rgba(193, 200, 195, 0.3);
+  border-radius: 8px;
+}
+.careMain {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.iconWrapper {
+  border-radius: 9999px;
+  width: 48px;
+  height: 48px;
+  background: #c8ead8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.careInfo {
+  display: flex;
+  flex-direction: column;
+}
+.careDate {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33333;
+  color: #424844;
+}
+.careAction {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1a1c1a;
+}
+.careStatus {
+  border-radius: 9999px;
+  padding-block: 3px;
+  padding-inline: 12px;
+  background-color: #d4e9c4;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33333;
+  color: #3a4c31;
+}
+.careJournalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #e5e2d9;
+  border-radius: 24px;
+  background-color: #fff;
+}
+.titleWrapper {
+  display: flex;
+  justify-content: space-between;
+}
+.viewAllHistoryBtn {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.42857;
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: #424844;
+  padding-block: 8px;
+  border: none;
+  background-color: transparent;
+}

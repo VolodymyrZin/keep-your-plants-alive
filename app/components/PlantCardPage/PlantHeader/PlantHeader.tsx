@@ -12,44 +12,52 @@ export default function PlantHeader() {
             alt="Plant image"
             className={css.image}
           />
+          <span className={css.badge}>
+            <svg width={13} height={13} className={css.badgeIcon}>
+              <use href="/sprite.svg#icon-leaf" />
+            </svg>
+            Healthy
+          </span>
         </div>
-        <nav className={css.breadcrumbs}>
-          <ul className={css.breadcrumbsList}>
-            <li className={css.breadcrumbsItem}>
-              <Link href="/garden" className={css.breadcrumbsLink}>
-                My Garden
-              </Link>
-            </li>
-            <li className={css.breadcrumbsItem}>
-              <span className={`${css.breadcrumbsLink} ${css.current}`}>
-                &gt; Phyllis
-              </span>
-            </li>
-          </ul>
-        </nav>
         <div className={css.plantInfo}>
-          <h1 className={css.plantName}>Phyllis</h1>
-          <p className={css.plantLatinName}>Philodendron Brasil</p>
-          <ul className={css.plantMetaList}>
-            <li className={css.plantMetaItem}>
-              <svg width={18} height={18} className={css.metaIcon}>
-                <use href="/sprite.svg#icon-window" />
-              </svg>
-              <span className={css.metaValue}>In the kitchen window</span>
-            </li>
-            <li className={css.metaItem}>
-              <svg width={18} height={20} className={css.metaIcon}>
-                <use href="/sprite.svg#icon-calendar" />
-              </svg>
-              <span className={css.metaValue}>Since April 2, 2024</span>
-            </li>
-            <li className={css.metaItem}>
-              <svg width={16} height={20} className={css.metaIcon}>
-                <use href="/sprite.svg#icon-drop" />
-              </svg>
-              <span className={css.metaValue}>Water every 7 days</span>
-            </li>
-          </ul>
+          <div className={css.contentWrapper}>
+            <nav className={css.breadcrumbs}>
+              <ul className={css.breadcrumbsList}>
+                <li className={css.breadcrumbsItem}>
+                  <Link href="/garden" className={css.breadcrumbsLink}>
+                    My Garden
+                  </Link>
+                </li>
+                <li className={css.breadcrumbsItem}>
+                  <span className={`${css.breadcrumbsLink} ${css.current}`}>
+                    &gt; Phyllis
+                  </span>
+                </li>
+              </ul>
+            </nav>
+            <h1 className={css.plantName}>Phyllis</h1>
+            <p className={css.plantLatinName}>Philodendron Brasil</p>
+            <ul className={css.plantMetaList}>
+              <li className={css.plantMetaItem}>
+                <svg width={18} height={18} className={css.metaIcon}>
+                  <use href="/sprite.svg#icon-window" />
+                </svg>
+                <span className={css.metaValue}>In the kitchen window</span>
+              </li>
+              <li className={css.plantMetaItem}>
+                <svg width={18} height={20} className={css.metaIcon}>
+                  <use href="/sprite.svg#icon-calendar" />
+                </svg>
+                <span className={css.metaValue}>Since April 2, 2024</span>
+              </li>
+              <li className={css.plantMetaItem}>
+                <svg width={16} height={20} className={css.metaIcon}>
+                  <use href="/sprite.svg#icon-drop" />
+                </svg>
+                <span className={css.metaValue}>Water every 7 days</span>
+              </li>
+            </ul>
+          </div>
           <ul className={css.wateringDataList}>
             <li className={css.wateringDataItem}>
               <h3 className={css.wateringDataTitle}>LAST WATERED</h3>

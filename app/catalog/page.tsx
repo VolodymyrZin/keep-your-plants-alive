@@ -1,4 +1,5 @@
 import CatalogIntro from '../components/CatalogPage/CatalogIntro/CatalogIntro';
+import EmptyState from '../components/CatalogPage/EmptyStatePage/EmptyState/EmptyState';
 import Pagination from '../components/CatalogPage/Pagination/Pagination';
 import PlantFilters from '../components/CatalogPage/PlantFilters/PlantFilters';
 import PlantList from '../components/CatalogPage/PlantsList/PlantsList';
@@ -13,6 +14,7 @@ export default function CatalogPage() {
           <div className={css.plantsContent}>
             <PlantList />
             <Pagination />
+            <EmptyState />
           </div>
         </div>
       </div>

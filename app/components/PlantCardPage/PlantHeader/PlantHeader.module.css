@@ -1,11 +1,41 @@
+.plantHeaderSection :global(.container) {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  @media screen and (min-width: 768px) {
+    flex-direction: row;
+    padding-inline: 48px;
+  }
+}
+
 .imgWrapper {
   position: relative;
   width: 100%;
   height: 435px;
   overflow: hidden;
+  border: 1px solid #e5e2d9;
+  border-radius: 24px;
+  @media screen and (min-width: 768px) {
+    max-width: 321px;
+    height: 401px;
+    flex-shrink: 0;
+  }
+  @media screen and (min-width: 1440px) {
+    max-width: 448px;
+    height: 560px;
+  }
 }
 .image {
-  object-fit: contain;
+  object-fit: cover;
+}
+.plantInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  flex: 1;
+  @media screen and (min-width: 1440px) {
+    max-width: 448px;
+  }
 }
 .breadcrumbsList {
   display: flex;
@@ -24,4 +54,122 @@
     line-height: 1.33333;
     color: #163428;
   }
+}
+.breadcrumbs {
+  margin-bottom: 8px;
+}
+.plantName {
+  font-family: 'Literata', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.28571;
+  color: #163428;
+  margin-bottom: 4px;
+  @media screen and (min-width: 768px) {
+    font-size: 32px;
+  }
+}
+.plantLatinName {
+  font-family: 'Literata', sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.55556;
+  color: #424844;
+  margin-bottom: 16px;
+}
+.plantMetaList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.plantMetaItem {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.metaValue {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #424844;
+}
+.wateringDataList {
+  display: flex;
+  gap: 16px;
+  max-width: 100%;
+}
+.wateringDataItem {
+  border: 1px solid #c1c8c3;
+  border-radius: 12px;
+  padding-block: 16px 24px;
+  padding-inline: 16px;
+  background-color: #f4f3f1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.wateringDataTitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33333;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #424844;
+}
+.wateringDataText {
+  font-family: 'Literata', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #163428;
+  &.small {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.33333;
+    color: #163428;
+  }
+}
+.wateringDataItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.moistureBar {
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #c1c8c3;
+}
+.moistureProgress {
+  width: 70%;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #163428;
+}
+.badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #c1c8c3;
+  border-radius: 9999px;
+  padding-block: 4px;
+  padding-inline: 12px;
+  backdrop-filter: blur(12px);
+  background-color: rgba(250, 249, 246, 0.8);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.42857;
+  letter-spacing: 0.05em;
+  color: #163428;
 }

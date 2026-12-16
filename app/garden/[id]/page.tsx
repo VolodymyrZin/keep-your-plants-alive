@@ -6,8 +6,8 @@ export default function Page() {
   return (
     <main className={css.main}>
       <PlantHeader />
-      <CareJournal />
       <QuickActions />
+      <CareJournal />
     </main>
   );
 }
