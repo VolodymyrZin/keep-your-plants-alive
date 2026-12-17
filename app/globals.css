@@ -104,7 +104,7 @@ ul {
   max-width: 375px;
   margin-inline: auto;
   padding-inline: 20px;
-  /* outline: 1px solid red; */
+  outline: 1px solid red;
   @media screen and (min-width: 768px) {
     max-width: 768px;
     padding-inline: 40px;

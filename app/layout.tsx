@@ -4,6 +4,8 @@ import './globals.css';
 import css from './layout.module.css';
 import Header from './components/common/Header/Header';
 import Footer from './components/common/Footer/Footer';
+import ModalOverlay from './components/Modals/ModalOverlay/ModalOverlay';
+import ModalManager from './components/Modals/ModalManager/ModalManager';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: '--font-family',
@@ -17,7 +19,7 @@ const manrope = Manrope({
   weight: ['500'],
 });
 const literata = Literata({
-  variable: '--third-family',
+  variable: '--second-family',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
@@ -41,7 +43,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             <div className={css.header}>
               <Header />
             </div>
-            <div className={css.content}>{children}</div>
+            <div className={css.content}>
+              {children}
+              <ModalManager />
+            </div>
           </div>
           <Footer />
         </div>

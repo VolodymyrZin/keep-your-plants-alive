@@ -1,6 +1,5 @@
 import css from './UserCard.module.css';
 import Image from 'next/image';
-import Link from 'next/link';
 export default function UserCard() {
   return (
     <section className={css.userCardSection}>

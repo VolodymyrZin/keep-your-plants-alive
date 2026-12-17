@@ -1,4 +1,3 @@
-import EmptyState from './EmptyState/EmptyState';
 import css from './MyPlants.module.css';
 import Image from 'next/image';
 export default function MyPlants() {

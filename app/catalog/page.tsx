@@ -14,7 +14,6 @@ export default function CatalogPage() {
           <div className={css.plantsContent}>
             <PlantList />
             <Pagination />
-            <EmptyState />
           </div>
         </div>
       </div>
