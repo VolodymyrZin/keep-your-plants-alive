@@ -7,7 +7,7 @@
   max-width: 500px;
   overflow: hidden;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  background-color: #faf9f6;
+  background-color: #fff;
   @media screen and (min-width: 768px) {
     width: 500px;
     max-width: 500px;
@@ -18,13 +18,13 @@
   justify-content: space-between;
   align-items: center;
   padding-bottom: 24px;
-  border-bottom: 1px solid #c1c8c3;
+  /* border-bottom: 1px solid #c1c8c3; */
   padding: 24px 32px;
 }
 .title {
   font-family: 'Literata', sans-serif;
   font-weight: 600;
-  font-size: 32px;
+  font-size: 24px;
   line-height: 1.25;
   color: #163428;
 }
@@ -107,11 +107,14 @@
 
 .input {
   position: relative;
-  border: 1px solid #727974;
+  /* border: 1px solid #727974; */
+  border: none;
+  border-bottom: 1px solid #c1c8c3;
   border-radius: 8px 8px 0 0;
   padding-block: 13px 14px;
-  padding-inline: 32px 16px;
-  background-color: #f4f3f1;
+  padding-inline: 16px 16px;
+  /* background-color: #f4f3f1; */
+
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 400;
   font-size: 16px;
@@ -130,19 +133,21 @@
     height: 100%;
     opacity: 0;
   }
-  &:not(:placeholder-shown) {
+  /* &:not(:placeholder-shown) {
     border: transparent;
     border-bottom: 1px solid #c1c8c3;
     background-color: transparent;
-  }
+  } */
   &:not(:placeholder-shown) + .locationIcon {
     display: none;
   }
   &:-webkit-autofill,
   &:-webkit-autofill:hover,
   &:-webkit-autofill:focus {
-    -webkit-box-shadow: 0 0 0 1000px #faf9f6 inset;
-    box-shadow: 0 0 0 1000px #faf9f6 inset;
+    /* -webkit-box-shadow: 0 0 0 1000px #faf9f6 inset;
+    box-shadow: 0 0 0 1000px #faf9f6 inset; */
+    -webkit-box-shadow: 0 0 0 1000px #fff inset;
+    box-shadow: 0 0 0 1000px #fff inset;
     -webkit-text-fill-color: #1a1c1a;
     transition: background-color 5000s ease-in-out 0s;
   }
@@ -150,11 +155,12 @@
 .select {
   border: none;
   appearance: none;
-  border-bottom: 1px solid #163428;
+  /* border-bottom: 1px solid #163428; */
+  border-bottom: 1px solid #c1c8c3;
   border-radius: 8px 8px 0 0;
   padding-block: 12px;
   padding-inline: 16px;
-  background-color: #f4f3f1;
+  /* background-color: #f4f3f1; */
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 400;
   font-size: 16px;
@@ -225,10 +231,10 @@
   left: 8px;
 }
 .footer {
-  border-top: 1px solid #c1c8c3;
+  /* border-top: 1px solid #c1c8c3; */
   padding-block: 24px;
   padding-inline: 32px;
-  background-color: #f4f3f1;
+  background-color: #fff;
   display: flex;
   justify-content: space-between;
 }
@@ -255,7 +261,7 @@
     color: #727974;
   }
 }
-.addToGardenBtn {
+.saveChangesBtn {
   border-radius: 9999px;
   padding-block: 12px;
   padding-inline: 12.5px;

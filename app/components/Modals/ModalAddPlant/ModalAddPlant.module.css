@@ -231,6 +231,7 @@
   background-color: #f4f3f1;
   display: flex;
   justify-content: space-between;
+  /* margin-bottom: 29px; */
 }
 .cancelBtn {
   border: 1px solid #727974;

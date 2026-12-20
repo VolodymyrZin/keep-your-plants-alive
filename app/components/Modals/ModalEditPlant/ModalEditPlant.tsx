@@ -1,12 +1,12 @@
 import { IconCalendar, IconUpload, IconX } from '@tabler/icons-react';
-import css from './ModalAddPlant.module.css';
+import css from './ModalEditPlant.module.css';
 import Image from 'next/image';
 
-export default function ModalAddPlant() {
+export default function ModalEditPlant() {
   return (
     <div className={css.modalContent}>
       <header className={css.header}>
-        <h1 className={css.title}>Add a new plant</h1>
+        <h1 className={css.title}>Edit plant</h1>
         <IconX stroke={2} color="#424844" />
       </header>
       <div className={css.modalForm}>
@@ -70,13 +70,13 @@ export default function ModalAddPlant() {
               defaultValue=""
               className={css.input}
             />
-            <IconCalendar
+            {/* <IconCalendar
               stroke={2}
               size={22}
               color="#727974"
               aria-hidden="true"
               className={css.calendarIcon}
-            />
+            /> */}
           </li>
           <li className={css.inputItem}>
             <label htmlFor="location" className={css.inputLabel}>
@@ -89,14 +89,14 @@ export default function ModalAddPlant() {
               placeholder="e.g. Kitchen window"
               className={css.input}
             />
-            <svg
+            {/* <svg
               width={16}
               height={20}
               aria-hidden="true"
               className={css.locationIcon}
             >
               <use href="/sprite.svg#icon-location" />
-            </svg>
+            </svg> */}
           </li>
           <li className={css.inputItem}>
             <div className={css.frequencyWrapper}>
@@ -129,8 +129,8 @@ export default function ModalAddPlant() {
         <button type="button" className={css.cancelBtn}>
           Cancel
         </button>
-        <button type="button" className={css.addToGardenBtn}>
-          Add to garden
+        <button type="button" className={css.saveChangesBtn}>
+          Save changes
         </button>
       </footer>
     </div>

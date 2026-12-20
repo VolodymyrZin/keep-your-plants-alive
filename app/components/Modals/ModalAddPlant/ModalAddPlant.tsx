@@ -15,6 +15,7 @@ export default function ModalAddPlant() {
             <Image
               src="/images/plant.avif"
               fill
+              sizes="133px"
               alt="Plant photo"
               className={css.image}
             />
