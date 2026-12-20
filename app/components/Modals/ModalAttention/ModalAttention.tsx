@@ -1,4 +1,3 @@
-import { IconCalendar, IconUpload, IconX } from '@tabler/icons-react';
 import css from './ModalAttention.module.css';
 
 export default function ModalAttention() {

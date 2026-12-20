@@ -1,4 +1,4 @@
-import { IconCalendar, IconUpload, IconX } from '@tabler/icons-react';
+import { IconUpload, IconX } from '@tabler/icons-react';
 import css from './ModalEditPlant.module.css';
 import Image from 'next/image';
 
