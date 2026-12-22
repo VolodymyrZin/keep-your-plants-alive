@@ -1,8 +1,11 @@
+'use client';
 import Link from 'next/link';
 import Image from 'next/image';
 import Logo from '../Logo/Logo';
 import css from './Header.module.css';
+import { useAuthStore } from '@/store/authStore';
 export default function Header() {
+  const user = useAuthStore(state => state.user);
   return (
     <header className={css.header}>
       <div className="container">
@@ -22,27 +25,30 @@ export default function Header() {
               </li>
             </ul>
           </nav>
-          {/* <ul className={css.accList}>
-            <li className={css.accItem}>
-              <Link href="/login" className={css.accLogIn}>
-                Log in
-              </Link>
-            </li>
-            <li className={css.accItem}>
-              <Link href="/register" className={css.accSignUp}>
-                Sign up
-              </Link>
-            </li>
-          </ul> */}
-          <div className={css.imageWrapper}>
-            <Image
-              src="/images/plant.avif"
-              width={40}
-              height={40}
-              alt="user photo"
-              className={css.image}
-            />
-          </div>
+          {!user ? (
+            <ul className={css.accList}>
+              <li className={css.accItem}>
+                <Link href="/login" className={css.accLogIn}>
+                  Log in
+                </Link>
+              </li>
+              <li className={css.accItem}>
+                <Link href="/register" className={css.accSignUp}>
+                  Sign up
+                </Link>
+              </li>
+            </ul>
+          ) : (
+            <Link href="/garden" className={css.imageWrapper}>
+              <Image
+                src={user.avatarUrl ?? '/images/plant.avif'}
+                width={40}
+                height={40}
+                alt={user.name ?? 'User photo'}
+                className={css.image}
+              />
+            </Link>
+          )}
         </div>
       </div>
     </header>

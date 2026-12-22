@@ -9,6 +9,7 @@ export default function PlantBlock() {
             src="/images/register-desk.avif"
             width={357}
             height={295}
+            loading="eager"
             alt="Plant image"
             className={css.image}
           />

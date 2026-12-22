@@ -4,8 +4,9 @@ import './globals.css';
 import css from './layout.module.css';
 import Header from './components/common/Header/Header';
 import Footer from './components/common/Footer/Footer';
-import ModalOverlay from './components/Modals/ModalOverlay/ModalOverlay';
 import ModalManager from './components/Modals/ModalManager/ModalManager';
+import AuthProvider from './components/providers/AuthProvider';
+import { Toaster } from 'react-hot-toast';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: '--font-family',
@@ -38,18 +39,21 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${plusJakartaSans.variable} ${manrope.variable} ${literata.variable}`}
     >
       <body>
-        <div className={css.layout}>
-          <div className={css.layoutWrapper}>
-            <div className={css.header}>
-              <Header />
+        <AuthProvider>
+          <div className={css.layout}>
+            <div className={css.layoutWrapper}>
+              <div className={css.header}>
+                <Header />
+              </div>
+              <div className={css.content}>
+                {children}
+                {/* <ModalManager /> */}
+              </div>
             </div>
-            <div className={css.content}>
-              {children}
-              <ModalManager />
-            </div>
+            <Footer />
           </div>
-          <Footer />
-        </div>
+          <Toaster />
+        </AuthProvider>
       </body>
     </html>
   );
