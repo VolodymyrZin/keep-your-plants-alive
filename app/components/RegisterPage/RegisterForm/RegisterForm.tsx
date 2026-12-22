@@ -50,10 +50,9 @@ export default function RegisterForm() {
       }
     }
   };
-  const togglePasswordVisibility = () =>
-    setShowPassword(showPassword => !showPassword);
+  const togglePasswordVisibility = () => setShowPassword(prev => !prev);
   const toggleConfirmPasswordVisibility = () =>
-    setShowConfirmPassword(showConfirmPassword => !showConfirmPassword);
+    setShowConfirmPassword(prev => !prev);
   return (
     <section className={css.registerFormSection}>
       <div className="container">

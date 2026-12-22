@@ -75,3 +75,7 @@
   line-height: 1.33333;
   color: #ba1a1a;
 }
+.iconBtn {
+  border: none;
+  background-color: transparent;
+}
