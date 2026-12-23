@@ -4,12 +4,13 @@ import css from './LoginForm.module.css';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import type { LoginRequest } from '@/types/auth';
-import { getCurrentUser, login } from '@/lib/api/auth';
+import {  login } from '@/lib/api/auth';
 import { useAuthStore } from '@/store/authStore';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { useState } from 'react';
+import { getCurrentUser } from '@/lib/api/users';
 export default function LoginForm() {
   const setUser = useAuthStore(state => state.setUser);
   const [showPassword, setShowPassword] = useState(false);

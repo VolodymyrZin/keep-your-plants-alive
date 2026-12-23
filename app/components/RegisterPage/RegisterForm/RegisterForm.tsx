@@ -5,8 +5,7 @@ import { ErrorMessage, Field, Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import type { RegisterFormValues, RegisterResponse } from '@/types/auth';
 import { useAuthStore } from '@/store/authStore';
-import {
-  getCurrentUser,
+import {  
   login,
   refreshSession,
   register,
@@ -15,6 +14,7 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { getCurrentUser } from '@/lib/api/users';
 export default function RegisterForm() {
   const router = useRouter();
   const setUser = useAuthStore(state => state.setUser);
