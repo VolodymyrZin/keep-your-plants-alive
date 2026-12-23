@@ -4,7 +4,7 @@ import css from './LoginForm.module.css';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import type { LoginRequest } from '@/types/auth';
-import {  login } from '@/lib/api/auth';
+import { login } from '@/lib/api/auth';
 import { useAuthStore } from '@/store/authStore';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
@@ -51,7 +51,7 @@ export default function LoginForm() {
           validationSchema={loginSchema}
           onSubmit={handleSubmit}
         >
-          {({ touched, errors, isSubmitting }) => (
+          {({ isSubmitting }) => (
             <Form className={css.loginForm}>
               <ul className={css.loginList}>
                 <li className={css.loginItem}>

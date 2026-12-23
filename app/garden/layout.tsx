@@ -1,6 +1,6 @@
 'use client';
 import { useAuthStore } from '@/store/authStore';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 
 import { useRouter } from 'next/navigation';
 
