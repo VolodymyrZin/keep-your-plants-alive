@@ -1,13 +1,18 @@
 'use client';
-import { getPlants } from '@/lib/api/garden';
+import { getPlants, waterPlant } from '@/lib/api/garden';
 import css from './MyPlants.module.css';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { GardenFilter } from '@/types/plant';
+import { GardenFilter, Plant } from '@/types/plant';
 import toast from 'react-hot-toast';
 import { formatDate } from '@/lib/api/utils/formatDate';
 import EmptyState from './EmptyState/EmptyState';
-import { useQuery } from '@tanstack/react-query';
+import {
+  useQuery,
+  useMutation,
+  QueryClient,
+  useQueryClient,
+} from '@tanstack/react-query';
 import Loader from '../../common/Loader/Loader';
 export default function MyPlants() {
   const [activeFilter, setActiveFilter] = useState<GardenFilter>('all');
@@ -21,6 +26,51 @@ export default function MyPlants() {
     queryKey: ['plants', activeFilter],
     queryFn: () => getPlants(activeFilter),
   });
+  const queryClient = useQueryClient();
+  const mutation = useMutation({
+    mutationFn: waterPlant,
+    onSuccess: (data, plantId) => {
+      toast.success('Watering logged, nextWateringAt updated');
+      queryClient.setQueryData<Plant[]>(['plants', activeFilter], old =>
+        old?.map(plant =>
+          plant._id === plantId
+            ? { ...plant, nextWateringAt: data.nextWateringAt }
+            : plant
+        )
+      );
+    },
+    onError: (error, plantId, context) => {
+      if (context?.previousPlants) {
+        queryClient.setQueryData<Plant[]>(
+          ['plants', activeFilter],
+          context.previousPlants
+        );
+      }
+      toast.error("Couldn't save. Try again");
+    },
+    onMutate: async (plantId: string) => {
+      await queryClient.cancelQueries({ queryKey: ['plants', activeFilter] });
+      const previousPlants = queryClient.getQueryData<Plant[]>([
+        'plants',
+        activeFilter,
+      ]);
+      queryClient.setQueryData<Plant[]>(['plants', activeFilter], old =>
+        old?.map(plant =>
+          plant._id === plantId
+            ? {
+                ...plant,
+                nextWateringAt: new Date(
+                  Date.now() + plant.wateringFrequencyDays * 24 * 60 * 60 * 1000
+                ).toISOString(),
+              }
+            : plant
+        )
+      );
+      return { previousPlants };
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['plants'] }),
+  });
+
   const handleFilterChange = (filter: GardenFilter) => {
     setActiveFilter(filter);
   };
@@ -114,7 +164,11 @@ export default function MyPlants() {
                     </svg>
                     Next watering: {formatDate(plant.nextWateringAt)}
                   </div>
-                  <button type="button" className={css.markBtn}>
+                  <button
+                    type="button"
+                    onClick={() => mutation.mutate(plant._id)}
+                    className={css.markBtn}
+                  >
                     Mark as watered
                   </button>
                 </div>
