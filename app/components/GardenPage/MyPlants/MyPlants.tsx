@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { GardenFilter, Plant } from '@/types/plant';
 import toast from 'react-hot-toast';
-import { formatDate } from '@/lib/api/utils/formatDate';
+import { formatDate } from '@/app/utils/formatDate';
 import EmptyState from './EmptyState/EmptyState';
 import {
   useQuery,
@@ -14,8 +14,10 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 import Loader from '../../common/Loader/Loader';
+import { useModalStore } from '@/store/modalStore';
 export default function MyPlants() {
   const [activeFilter, setActiveFilter] = useState<GardenFilter>('all');
+  const openModal = useModalStore(state => state.openModal);
 
   const {
     data: plants = [],
@@ -27,10 +29,11 @@ export default function MyPlants() {
     queryFn: () => getPlants(activeFilter),
   });
   const queryClient = useQueryClient();
-  const mutation = useMutation({
+  const { isPending, mutate } = useMutation({
     mutationFn: waterPlant,
     onSuccess: (data, plantId) => {
       toast.success('Watering logged, nextWateringAt updated');
+      queryClient.invalidateQueries({ queryKey: ['userStats'] });
       queryClient.setQueryData<Plant[]>(['plants', activeFilter], old =>
         old?.map(plant =>
           plant._id === plantId
@@ -87,7 +90,11 @@ export default function MyPlants() {
         <header className={css.myPlantsHeader}>
           <div className={css.myPlantsInfo}>
             <h2 className={css.myPlantsTitle}>My plants</h2>
-            <button type="button" className={css.addPlantBtn}>
+            <button
+              type="button"
+              onClick={() => openModal('addPlant')}
+              className={css.addPlantBtn}
+            >
               + Add plant
             </button>
           </div>
@@ -166,7 +173,8 @@ export default function MyPlants() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => mutation.mutate(plant._id)}
+                    disabled={isPending}
+                    onClick={() => mutate(plant._id)}
                     className={css.markBtn}
                   >
                     Mark as watered

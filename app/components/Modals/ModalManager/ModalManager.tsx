@@ -1,3 +1,4 @@
+'use client';
 import { useModalStore } from '@/store/modalStore';
 import ModalAttention from '../ModalAttention/ModalAttention';
 import ModalOverlay from '../ModalOverlay/ModalOverlay';

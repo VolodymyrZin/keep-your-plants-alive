@@ -22,7 +22,68 @@ export interface PlantSpecies {
   commonName: string;
   photoUrl: string;
 }
+export interface PlantSpeciesResponse {
+  _id: string;
+  scientificName: string;
+  commonName: string;
+}
+
+export interface AddPlantFormValues {
+  speciesId: string;
+  nickname: string;
+  location: string;
+  acquiredAt: string;
+  wateringFrequencyDays: string;
+  photo: File | null;
+}
+export interface AddPlantResponse {
+  userId: string;
+  speciesId: string;
+  nickname: string;
+  speciesName: string;
+  photoUrl: string;
+  location: string;
+  acquiredAt: string;
+  wateringFrequencyDays: number;
+  nextWateringAt: string;
+  _id: string;
+  wateringLogs: WateringLog[];
+  createdAt: string;
+  updatedAt: string;
+}
+export interface WateringLog {
+  wateredAt: string;
+  _id: string;
+}
+export interface UpdatePlantFormValues {
+  nickname?: string;
+  speciesId?: string;
+  location?: string;
+  acquiredAt?: string;
+  wateringFrequencyDays?: number;
+}
+
 export interface WateringResponse {
   message: string;
   nextWateringAt: string;
+}
+export interface PlantDetails {
+  _id: string;
+  scientificName: string;
+  commonName: string;
+  photoUrl: string;
+  description: string;
+  light: string;
+  wateringFrequency: string;
+  wateringFrequencyDays: number;
+  toxicToPets: boolean;
+  difficulty: string;
+  temperatureMin: number;
+  temperatureMax: number;
+  humidity: string;
+  soilType: string;
+  popularityCount: number;
+  feedbacksId: unknown[];
+  image: string;
+  updatedAt: string;
 }

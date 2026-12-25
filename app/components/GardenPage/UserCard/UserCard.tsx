@@ -4,23 +4,19 @@ import css from './UserCard.module.css';
 import Image from 'next/image';
 import { useAuthStore } from '@/store/authStore';
 import { getUserStats, updateProfile } from '@/lib/api/users';
-import type { UserFormValues, UserStats } from '@/types/user';
+import type { UserFormValues } from '@/types/user';
 import * as Yup from 'yup';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
 import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import Loader from '../../common/Loader/Loader';
+import { useQuery } from '@tanstack/react-query';
 
 export default function UserCard() {
   const clearUser = useAuthStore(state => state.clearUser);
   const setUser = useAuthStore(state => state.setUser);
   const user = useAuthStore(state => state.user);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [userStats, setUserStats] = useState<UserStats>({
-    plantCount: 0,
-    wateringStreak: 0,
-  });
-  const [loadingStats, setLoadingStats] = useState(true);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const max_avatar_size = 5 * 1024 * 1024;
@@ -84,20 +80,14 @@ export default function UserCard() {
       }
     };
   }, [previewUrl]);
-  useEffect(() => {
-    const fetchUserStats = async () => {
-      try {
-        const stats = await getUserStats();
-        setUserStats(stats);
-      } catch (error) {
-        console.error(error);
-        toast.error("Couldn't load statistics. Try again");
-      } finally {
-        setLoadingStats(false);
-      }
-    };
-    fetchUserStats();
-  }, []);
+  const {
+    data: stats = { plantCount: 0, wateringStreak: 0 },
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ['userStats'],
+    queryFn: getUserStats,
+  });
   return (
     <section className={css.userCardSection}>
       <div className="container">
@@ -232,13 +222,13 @@ export default function UserCard() {
               <ul className={css.statList}>
                 <li className={css.statItem}>
                   <div className={css.statNumber}>
-                    {loadingStats ? <Loader /> : userStats.plantCount}
+                    {isLoading ? <Loader /> : stats.plantCount}
                   </div>
                   <div className={css.statText}>Plants in garden</div>
                 </li>
                 <li className={css.statItem}>
                   <div className={css.statNumber}>
-                    {loadingStats ? <Loader /> : userStats.wateringStreak}
+                    {isLoading ? <Loader /> : stats.wateringStreak}
                   </div>
                   <div className={css.statText}>Day watering streak</div>
                 </li>

@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
                 </div>
                 <div className={css.content}>
                   {children}
-                  {/* <ModalManager /> */}
+                  <ModalManager />
                 </div>
               </div>
               <Footer />

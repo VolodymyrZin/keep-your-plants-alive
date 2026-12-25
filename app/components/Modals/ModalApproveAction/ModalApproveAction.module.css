@@ -1,37 +1,41 @@
 .modalContent {
-  border: 1px solid #c1c8c3;
+  border: 1px solid rgba(193, 200, 195, 0.3);
   border-radius: 12px;
-  max-width: 358px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  padding: 32px;
+  width: 322px;
+  box-shadow: 0 20px 40px -10px rgba(22, 52, 40, 0.12);
   background: #fff;
-  @media screen and (min-width: 768px) {
-    max-width: 460px;
-  }
 }
-.header {
-  padding: 16px;
-  display: flex;
-  justify-content: flex-end;
-}
-
 .infoBox {
-  padding-inline: 20px;
-  padding-block: 0 24px;
+  margin-bottom: 40px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+}
+.iconWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 9999px;
+  width: 64px;
+  height: 64px;
+  background: rgba(255, 218, 214, 0.2);
+  margin-bottom: 30px;
   @media screen and (min-width: 768px) {
-    padding-inline: 48px;
-    padding-block: 0 40px;
+    margin: 0 auto 30px;
   }
 }
 .plantIcon {
   display: flex;
   margin: 0 auto;
 }
+.infoWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 .title {
   font-family: 'Literata', sans-serif;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 24px;
   line-height: 1.33333;
   text-align: center;
@@ -41,21 +45,16 @@
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 400;
   font-size: 16px;
-  line-height: 1.625;
+  line-height: 1.5;
   text-align: center;
   color: #424844;
 }
 .footer {
-  padding: 16px;
   display: flex;
   justify-content: space-between;
-  @media screen and (min-width: 768px) {
-    padding-inline: 48px;
-    padding-block: 16px 48px;
-  }
 }
-.loginBtn {
-  border: 1px solid #727974;
+.cancelBtn {
+  border: 1px solid #ba1a1a;
   background-color: #fff;
   border-radius: 9999px;
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -63,29 +62,27 @@
   font-size: 14px;
   line-height: 1.42857;
   letter-spacing: 0.05em;
-  padding: 13px 44px;
-  color: #727974;
+  padding-block: 13px;
+  padding-inline: 33.5px;
+  color: #ba1a1a;
   transition:
     border 0.3s ease-in-out,
     color 0.3s ease-in-out;
   &:hover,
   &:focus {
-    border: 1px solid #255542;
-    color: #255542;
+    border: 1px solid #f1c2c2;
+    color: #e98d8d;
   }
   &:active {
-    border: 1px solid #727974;
-    color: #727974;
-  }
-  @media screen and (min-width: 768px) {
-    padding: 13px 54px;
+    border: 1px solid #ba1a1a;
+    color: #ba1a1a;
   }
 }
-.saveChangesBtn {
+.removeBtn {
   border-radius: 9999px;
   padding-block: 12px;
-  padding-inline: 12.5px;
-  background-color: #163428;
+  padding-inline: 27.5px;
+  background-color: #ba1a1a;
   border: none;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 400;
@@ -96,12 +93,9 @@
   transition: background-color 0.3s ease-in-out;
   &:hover,
   &:focus {
-    background-color: #255542;
+    background-color: #e98d8d;
   }
   &:active {
-    background-color: #163428;
-  }
-  @media screen and (min-width: 768px) {
-    padding-inline: 22.5px;
+    background-color: #ba1a1a;
   }
 }

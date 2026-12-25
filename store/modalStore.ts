@@ -8,11 +8,14 @@ export type ModalStoreType =
   | null;
 export interface ModalStore {
   value: ModalStoreType;
-  openModal: (modal: ModalStoreType) => void;
+  speciesId: string | null;
+  openModal: (modal: ModalStoreType, speciesId?: string | null) => void;
   closeModal: () => void;
 }
 export const useModalStore = create<ModalStore>()(set => ({
   value: null,
-    openModal: modal => set({ value : modal}),
-  closeModal: ()=>set({value: null})
+  speciesId: null,
+  openModal: (modal, speciesId = null) =>
+    set({ value: modal, speciesId: speciesId }),
+  closeModal: () => set({ value: null, speciesId: null }),
 }));

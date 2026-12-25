@@ -1,95 +1,154 @@
 import { IconUpload, IconX } from '@tabler/icons-react';
 import css from './ModalEditPlant.module.css';
 import Image from 'next/image';
+import { ErrorMessage, Field, Form, Formik } from 'formik';
+import * as Yup from 'yup';
+import { updatePlantFields } from '@/lib/api/garden';
+import toast from 'react-hot-toast';
+import axios from 'axios';
 
 export default function ModalEditPlant() {
+  const initialValues = {};
+  const EditPlantValidationSchema = Yup.object().shape({});
+  const handleSubmit = async (id: string) => {
+    try {
+      await updatePlantFields(id);
+      toast.success('Changes saved');
+    } catch (error) {
+      console.error(error);
+      if (axios.isAxiosError(error) && error?.status === 400) {
+        toast.error('Validation error');
+      } else if (axios.isAxiosError(error) && error?.status === 401) {
+        toast.error('Unauthorized');
+      } else if (axios.isAxiosError(error) && error?.status === 404) {
+        toast.error('Plant not found');
+      } else {
+        toast.error('Something went wrong.Try again');
+      }
+    }
+  };
   return (
-    <div className={css.modalContent}>
-      <header className={css.header}>
-        <h1 className={css.title}>Edit plant</h1>
-        <IconX stroke={2} color="#424844" />
-      </header>
-      <div className={css.modalForm}>
-        <div className={css.imageBlock}>
-          <div className={css.imageWrapper}>
-            <Image
-              src="/images/plant.avif"
-              fill
-              alt="Plant photo"
-              className={css.image}
-            />
-          </div>
-          <div className={css.chooseFileWrapper}>
-            <label htmlFor="file" className={css.inputFileLabel}>
-              <IconUpload stroke={2} size={20} color="#1a1c1a" />
-              Choose file
-            </label>
-            <input type="file" id="file" className={css.chooseFileBtn} />
-            <span className={css.validFormatsFile}>.jpg, .png, .webp</span>
-          </div>
-        </div>
-        <ul className={css.inputList}>
-          <li className={css.inputItem}>
-            <label htmlFor="name" className={css.inputLabel}>
-              GIVE IT A NAME
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              placeholder="e.g. Phyllis"
-              required
-              className={css.input}
-            />
-          </li>
-          <li className={css.inputItem}>
-            <label htmlFor="select" className={css.inputLabel}>
-              SPECIES
-            </label>
-            <select
-              id="species"
-              name="species"
-              defaultValue="Select species"
-              className={css.select}
-            >
-              <option value="Select species" disabled>
-                Select species
-              </option>
-              <option value="pothos">Pothos</option>
-              <option value="snake_plant">Snake Plant</option>
-            </select>
-          </li>
-          <li className={css.inputItem}>
-            <label htmlFor="acquisition_date" className={css.inputLabel}>
-              WHEN DID YOU GET IT?
-            </label>
-            <input
-              type="date"
-              id="acquisition_date"
-              name="acquisition_date"
-              defaultValue=""
-              className={css.input}
-            />
-            {/* <IconCalendar
+    <Formik
+      initialValues={initialValues}
+      validationSchema={EditPlantValidationSchema}
+      onSubmit={handleSubmit}
+    >
+      {({ touched, errors, isSubmitting }) => (
+        <Form className={css.modalContent}>
+          <header className={css.header}>
+            <h1 className={css.title}>Edit plant</h1>
+            <IconX stroke={2} color="#424844" />
+          </header>
+          <div className={css.modalForm}>
+            <div className={css.imageBlock}>
+              <div className={css.imageWrapper}>
+                <Image
+                  src="/images/plant.avif"
+                  fill
+                  alt="Plant photo"
+                  className={css.image}
+                />
+              </div>
+              <div className={css.chooseFileWrapper}>
+                <label htmlFor="file" className={css.inputFileLabel}>
+                  <IconUpload stroke={2} size={20} color="#1a1c1a" />
+                  Choose file
+                </label>
+                <input type="file" id="file" className={css.chooseFileBtn} />
+                <span className={css.validFormatsFile}>.jpg, .png, .webp</span>
+              </div>
+            </div>
+            <ul className={css.inputList}>
+              <li className={css.inputItem}>
+                <label htmlFor="name" className={css.inputLabel}>
+                  GIVE IT A NAME
+                </label>
+                <Field
+                  type="text"
+                  id="name"
+                  name="nickname"
+                  placeholder="e.g. Phyllis"
+                  required
+                  className={css.input}
+                />
+                <ErrorMessage name="nickname">
+                  {msg => (
+                    <div className={css.errorWrapper}>
+                      <span className={css.error}>{msg}</span>
+                    </div>
+                  )}
+                </ErrorMessage>
+              </li>
+              <li className={css.inputItem}>
+                <label htmlFor="select" className={css.inputLabel}>
+                  SPECIES
+                </label>
+                <Field
+                  as="select"
+                  id="species"
+                  name="speciesId"
+                  defaultValue="Select species"
+                  className={css.select}
+                >
+                  <ErrorMessage name="speciesId">
+                    {msg => (
+                      <div className={css.errorWrapper}>
+                        <span className={css.error}>{msg}</span>
+                      </div>
+                    )}
+                  </ErrorMessage>
+                  <option value="Select species" disabled>
+                    Select species
+                  </option>
+                  <option value="pothos">Pothos</option>
+                  <option value="snake_plant">Snake Plant</option>
+                </Field>
+              </li>
+              <li className={css.inputItem}>
+                <label htmlFor="acquisition_date" className={css.inputLabel}>
+                  WHEN DID YOU GET IT?
+                </label>
+                <Field
+                  type="date"
+                  id="acquisition_date"
+                  name="acquiredAt"
+                  defaultValue=""
+                  className={css.input}
+                />
+                <ErrorMessage name="acquiredAt">
+                  {msg => (
+                    <div className={css.errorWrapper}>
+                      <span className={css.error}>{msg}</span>
+                    </div>
+                  )}
+                </ErrorMessage>
+                {/* <IconCalendar
               stroke={2}
               size={22}
               color="#727974"
               aria-hidden="true"
               className={css.calendarIcon}
             /> */}
-          </li>
-          <li className={css.inputItem}>
-            <label htmlFor="location" className={css.inputLabel}>
-              WHERE DOES IT LIVE?
-            </label>
-            <input
-              type="text"
-              id="location"
-              name="location"
-              placeholder="e.g. Kitchen window"
-              className={css.input}
-            />
-            {/* <svg
+              </li>
+              <li className={css.inputItem}>
+                <label htmlFor="location" className={css.inputLabel}>
+                  WHERE DOES IT LIVE?
+                </label>
+                <Field
+                  type="text"
+                  id="location"
+                  name="location"
+                  placeholder="e.g. Kitchen window"
+                  className={css.input}
+                />
+                <ErrorMessage name="location">
+                  {msg => (
+                    <div className={css.errorWrapper}>
+                      <span className={css.error}>{msg}</span>
+                    </div>
+                  )}
+                </ErrorMessage>
+                {/* <svg
               width={16}
               height={20}
               aria-hidden="true"
@@ -97,42 +156,55 @@ export default function ModalEditPlant() {
             >
               <use href="/sprite.svg#icon-location" />
             </svg> */}
-          </li>
-          <li className={css.inputItem}>
-            <div className={css.frequencyWrapper}>
-              <label
-                htmlFor="wateringIntervalDays"
-                className={css.frequencyInputLabel}
-              >
-                WATER EVERY (DAYS)
-              </label>
-              <input
-                type="number"
-                id="wateringIntervalDays"
-                name="wateringIntervalDays"
-                placeholder="7"
-                className={css.frequency}
-              />
-            </div>
-            <div className={css.frequencyScale}>
-              <div className={css.frequencyProgress}></div>
-              <div className={css.frequencyPoint}></div>
-            </div>
-            <div className={css.permissibleValues}>
-              <div className={css.hint}>Frequent (1)</div>
-              <div className={css.hint}>Monthly (30)</div>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <footer className={css.footer}>
-        <button type="button" className={css.cancelBtn}>
-          Cancel
-        </button>
-        <button type="button" className={css.saveChangesBtn}>
-          Save changes
-        </button>
-      </footer>
-    </div>
+              </li>
+              <li className={css.inputItem}>
+                <div className={css.frequencyWrapper}>
+                  <label
+                    htmlFor="wateringIntervalDays"
+                    className={css.frequencyInputLabel}
+                  >
+                    WATER EVERY (DAYS)
+                  </label>
+                  <Field
+                    type="number"
+                    id="wateringIntervalDays"
+                    name="wateringFrequencyDays"
+                    placeholder="7"
+                    className={css.frequency}
+                  />
+                  <ErrorMessage name="wateringFrequencyDays">
+                    {msg => (
+                      <div className={css.errorWrapper}>
+                        <span className={css.error}>{msg}</span>
+                      </div>
+                    )}
+                  </ErrorMessage>
+                </div>
+                <div className={css.frequencyScale}>
+                  <div className={css.frequencyProgress}></div>
+                  <div className={css.frequencyPoint}></div>
+                </div>
+                <div className={css.permissibleValues}>
+                  <div className={css.hint}>Frequent (1)</div>
+                  <div className={css.hint}>Monthly (30)</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <footer className={css.footer}>
+            <button type="button" className={css.cancelBtn}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={isSubmitting}
+              className={css.saveChangesBtn}
+            >
+              {isSubmitting ? 'Saving...' : 'Save changes'}
+            </button>
+          </footer>
+        </Form>
+      )}
+    </Formik>
   );
 }

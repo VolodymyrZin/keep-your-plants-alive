@@ -277,3 +277,10 @@
     background-color: #163428;
   }
 }
+.error {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33333;
+  color: #ba1a1a;
+}
