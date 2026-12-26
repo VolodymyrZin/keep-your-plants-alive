@@ -284,3 +284,7 @@
   line-height: 1.33333;
   color: #ba1a1a;
 }
+.closeBtn {
+  border: none;
+  background-color: transparent;
+}

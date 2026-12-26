@@ -8,6 +8,7 @@ import ModalEditPlant from '../ModalEditPlant/ModalEditPlant';
 import ModalApproveAction from '../ModalApproveAction/ModalApproveAction';
 export default function ModalManager() {
   const value = useModalStore(state => state.value);
+  const plantId = useModalStore(state => state.plantId);
   let modalContent;
   switch (value) {
     case 'attention':
@@ -17,7 +18,7 @@ export default function ModalManager() {
       modalContent = <ModalAddPlant />;
       break;
     case 'editPlant':
-      modalContent = <ModalEditPlant />;
+      if (plantId) modalContent = <ModalEditPlant id={plantId} />;
       break;
     case 'approveAction':
       modalContent = <ModalApproveAction />;

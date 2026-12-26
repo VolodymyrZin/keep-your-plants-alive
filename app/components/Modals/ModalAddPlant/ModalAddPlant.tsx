@@ -11,15 +11,18 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 import { addPlant } from '@/lib/api/garden';
 import Loader from '../../common/Loader/Loader';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function ModalAddPlant() {
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const closeModal = useModalStore(state => state.closeModal);
+  const speciesId = useModalStore(state => state.speciesId);
+
   const queryClient = useQueryClient();
   const max_photo_size = 5 * 1024 * 1024;
   const allowed_photo_types = ['image/jpeg', 'image/png', 'image/webp'];
   const initialValues = {
-    speciesId: '',
+    speciesId: speciesId ?? '',
     nickname: '',
     location: '',
     acquiredAt: '',
@@ -82,12 +85,16 @@ export default function ModalAddPlant() {
       toast.success('Plant added to your garden');
     } catch (error) {
       console.log(axios.isAxiosError(error) && error.response?.data);
-      if (axios.isAxiosError(error) && error?.status === 400) {
+      if (axios.isAxiosError(error) && !error.response) {
+        toast.error('Unable to connect to the server');
+      } else if (axios.isAxiosError(error) && error.response?.status === 400) {
         toast.error('Validation error or missing photo file');
-      } else if (axios.isAxiosError(error) && error?.status === 401) {
+      } else if (axios.isAxiosError(error) && error.response?.status === 401) {
         toast.error('Unauthorized');
-      } else {
+      } else if (axios.isAxiosError(error) && error.response?.status === 500) {
         toast.error('500 Error: Internal Server Error');
+      } else {
+        toast.error('Something went wrong, try again!');
       }
     }
   };
@@ -104,23 +111,38 @@ export default function ModalAddPlant() {
       toast.error('Failed to load species');
     }
   }, [isError]);
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
   return (
     <Formik
       initialValues={initialValues}
       validationSchema={addPlantValidationSchema}
       onSubmit={handleSubmit}
     >
-      {({ touched, errors, isSubmitting, setFieldValue }) => (
+      {({ isSubmitting, setFieldValue }) => (
         <Form className={css.modalContent}>
           <div className={css.header}>
             <h1 className={css.title}>Add a new plant</h1>
-            <IconX stroke={2} onClick={closeModal} color="#424844" />
+            <button
+              type="button"
+              onClick={closeModal}
+              aria-label="Close modal"
+              className={css.closeBtn}
+            >
+              <IconX stroke={2} color="#424844" />
+            </button>
           </div>
           <div className={css.modalForm}>
             <div className={css.imageBlock}>
               <div className={css.imageWrapper}>
                 <Image
-                  src="/images/plant.avif"
+                  src={previewUrl ? previewUrl : '/images/plant.avif'}
                   fill
                   sizes="133px"
                   alt="Plant photo"
@@ -138,7 +160,15 @@ export default function ModalAddPlant() {
                   name="photo"
                   onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
                     const file = event.currentTarget.files?.[0] ?? null;
-                    setFieldValue('photo', file);
+                    if (file) {
+                      const url = URL.createObjectURL(file);
+                      setFieldValue('photo', file);
+                      setPreviewUrl(url);
+                    } else {
+                      setFieldValue('photo', null);
+                      setPreviewUrl(null);
+                    }
+                    event.currentTarget.value = '';
                   }}
                   className={css.chooseFileBtn}
                 />
@@ -182,19 +212,14 @@ export default function ModalAddPlant() {
                   name="speciesId"
                   className={css.select}
                 >
-                  <option value="" disabled>
-                    Select species
+                  <option value="" disabled={isLoading}>
+                    {isLoading ? 'Loading species...' : 'Select species'}
                   </option>
-                  {isLoading ? (
-                    <Loader />
-                  ) : (
-                    species.map(type => (
-                      <option value={type._id} key={type._id}>
-                        {type.commonName}
-                      </option>
-                    ))
-                  )}
-                  {isError && toast.error('Its fealure to load species')}
+                  {species.map(type => (
+                    <option value={type._id} key={type._id}>
+                      {type.commonName}
+                    </option>
+                  ))}
                 </Field>
                 <ErrorMessage name="speciesId">
                   {msg => (

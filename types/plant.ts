@@ -62,6 +62,14 @@ export interface UpdatePlantFormValues {
   acquiredAt?: string;
   wateringFrequencyDays?: number;
 }
+export interface EditPlantFormValues {
+  nickname: string;
+  speciesId: string;
+  location: string;
+  acquiredAt: string;
+  wateringFrequencyDays: number;
+  photo: File | null;
+}
 
 export interface WateringResponse {
   message: string;
@@ -86,4 +94,57 @@ export interface PlantDetails {
   feedbacksId: unknown[];
   image: string;
   updatedAt: string;
+}
+export interface PlantDetailsResponse {
+  _id: string;
+  userId: string;
+  speciesId: PlantInfo;
+  nickname: string;
+  speciesName: string;
+  photoUrl: string;
+  location: string;
+  acquiredAt: string;
+  wateringFrequencyDays: number;
+  nextWateringAt: string;
+  wateringLogs: WateringLog[];
+  createdAt: string;
+  updatedAt: string;
+}
+export interface EditPlantDetailsResponse {
+  _id: string;
+  userId: string;
+  speciesId: string;
+  nickname: string;
+  speciesName: string;
+  photoUrl: string;
+  location: string;
+  acquiredAt: string;
+  wateringFrequencyDays: number;
+  nextWateringAt: string;
+  wateringLogs: WateringLog[];
+  createdAt: string;
+  updatedAt: string;
+}
+export interface PlantInfo {
+  _id: string;
+  scientificName: string;
+  commonName: string;
+  photoUrl: string;
+  description: string;
+  light: string;
+  wateringFrequency: string;
+  wateringFrequencyDays: number;
+  toxicToPets: boolean;
+  difficulty: string;
+  temperatureMin: number;
+  temperatureMax: number;
+  humidity: string;
+  soilType: string;
+  popularityCount: number;
+  feedbacksId: string[];
+  image: string;
+  updatedAt: string;
+}
+export interface UpdatePlantPhotoResponse{
+    photoUrl: string
 }
