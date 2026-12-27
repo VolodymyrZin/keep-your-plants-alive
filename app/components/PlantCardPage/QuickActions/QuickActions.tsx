@@ -15,32 +15,34 @@ export default function QuickActions({ id }: QuickActionsProps) {
   const { isPending, mutate } = useMutation({
     mutationFn: () => waterPlant(id),
     onSuccess: data => {
-  queryClient.setQueryData<PlantDetailsResponse>(
-    ['plant', id],
-    old => {
-      if (!old) return old;
+      queryClient.setQueryData<PlantDetailsResponse>(['plant', id], old => {
+        if (!old) return old;
 
-      return {
-        ...old,
-        nextWateringAt: data.nextWateringAt,
-        wateringLogs: [
-          {
-            wateredAt: new Date().toISOString(),
-            _id: crypto.randomUUID(),
-          },
-          ...old.wateringLogs,
-        ],
-      };
-    }
-  );
-},
+        return {
+          ...old,
+          nextWateringAt: data.nextWateringAt,
+          wateringLogs: [
+            {
+              wateredAt: new Date().toISOString(),
+              _id: crypto.randomUUID(),
+            },
+            ...old.wateringLogs,
+          ],
+        };
+      });
+    },
   });
   return (
     <section className={css.quickActionsSection}>
       <div className="container">
         <ul className={css.buttonList}>
           <li className={css.buttonItem}>
-            <button type="button" className={css.markWateredBtn}>
+            <button
+              type="button"
+              onClick={() => mutate()}
+              disabled={isPending}
+              className={css.markWateredBtn}
+            >
               <svg
                 width={16}
                 height={20}
@@ -49,7 +51,7 @@ export default function QuickActions({ id }: QuickActionsProps) {
               >
                 <use href="/sprite.svg#icon-drop-white" />
               </svg>
-              Mark watered
+              {isPending ? 'Marking...' : 'Mark watered'}
             </button>
           </li>
           <li className={css.buttonItem}>

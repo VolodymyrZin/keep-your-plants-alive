@@ -7,12 +7,7 @@ import { GardenFilter, Plant } from '@/types/plant';
 import toast from 'react-hot-toast';
 import { formatDate } from '@/app/utils/formatDate';
 import EmptyState from './EmptyState/EmptyState';
-import {
-  useQuery,
-  useMutation,
-  QueryClient,
-  useQueryClient,
-} from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import Loader from '../../common/Loader/Loader';
 import { useModalStore } from '@/store/modalStore';
 import Link from 'next/link';

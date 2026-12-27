@@ -39,7 +39,7 @@ export default function PlantHeader({ id }: PlantHeaderProps) {
                 <svg width={13} height={13} className={css.badgeIcon}>
                   <use href="/sprite.svg#icon-leaf" />
                 </svg>
-                {data.nickname}
+                Healthy
               </span>
             </div>
             <div className={css.plantInfo}>
@@ -69,7 +69,9 @@ export default function PlantHeader({ id }: PlantHeaderProps) {
                     <svg width={18} height={18} className={css.metaIcon}>
                       <use href="/sprite.svg#icon-window" />
                     </svg>
-                    <span className={css.metaValue}>{data.location}</span>
+                    <span className={css.metaValue}>
+                      In the {data.location}
+                    </span>
                   </li>
                   <li className={css.plantMetaItem}>
                     <svg width={18} height={20} className={css.metaIcon}>
@@ -98,16 +100,19 @@ export default function PlantHeader({ id }: PlantHeaderProps) {
                 <li className={css.wateringDataItem}>
                   <h3 className={css.wateringDataTitle}>LAST WATERED</h3>
                   <p className={css.wateringDataText}>
-                    {data &&
-                      data.wateringLogs.length > 0 &&
-                      Math.floor(
-                        (new Date().getTime() -
-                          new Date(data.wateringLogs[0]?.wateredAt).getTime()) /
-                          1000 /
-                          3600 /
-                          24
-                      )}{' '}
-                    days ago
+                    {data && data.wateringLogs.length > 0
+                      ? Math.floor(
+                          (new Date().getTime() -
+                            new Date(
+                              data.wateringLogs[0]?.wateredAt
+                            ).getTime()) /
+                            1000 /
+                            3600 /
+                            24
+                        ) +
+                        ' ' +
+                        'days ago'
+                      : 'Not watered yet'}
                   </p>
                 </li>
                 <li className={css.wateringDataItem}>

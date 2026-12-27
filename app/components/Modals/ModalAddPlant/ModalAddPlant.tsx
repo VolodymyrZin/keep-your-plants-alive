@@ -10,7 +10,6 @@ import type { AddPlantFormValues } from '@/types/plant';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { addPlant } from '@/lib/api/garden';
-import Loader from '../../common/Loader/Loader';
 import { useEffect, useState } from 'react';
 
 export default function ModalAddPlant() {
