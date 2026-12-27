@@ -12,6 +12,7 @@
 }
 
 .layoutWrapper {
+  grid-template-rows: auto 1fr;
   flex: 1;
   display: grid;
   grid-template-areas:
@@ -43,4 +44,5 @@
   position: relative;
   grid-area: content;
   min-height: 0;
+  /* min-height: 100vh; */
 }

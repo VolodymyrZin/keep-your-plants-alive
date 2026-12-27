@@ -66,10 +66,11 @@ export default function CareJournal({ id }: CareJournalProps) {
               ))}
             </ul>
           )}
-          {cares &&
-            cares.wateringLogs &&
-            cares.wateringLogs.length === 0 &&
-            'Start logging care — your first action will appear here.'}
+          {cares && cares.wateringLogs && cares.wateringLogs.length === 0 && (
+            <p className={css.careListEmpty}>
+              Start logging care — your first action will appear here.
+            </p>
+          )}
           <button type="button" className={css.viewAllHistoryBtn}>
             View all history
           </button>

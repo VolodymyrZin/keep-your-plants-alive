@@ -80,7 +80,21 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
         await updatePlantPhoto(id, formData);
         isUpdated = true;
       }
-      await updatePlantFields(id, values);
+      const updatedFields = {
+        ...(!values.nickname ? {} : { nickname: values.nickname }),
+        ...(!values.location ? {} : { location: values.location }),
+        speciesId: values.speciesId,
+        wateringFrequencyDays: values.wateringFrequencyDays,
+      };
+      console.log(initialValues, values);
+      if (
+        initialValues.speciesId !== values.speciesId ||
+        initialValues.wateringFrequencyDays !== values.wateringFrequencyDays ||
+        initialValues.nickname !== values.nickname ||
+        initialValues.location !== values.location
+      ) {
+        await updatePlantFields(id, updatedFields);
+      }
 
       isUpdated = true;
       closeModal();
@@ -105,6 +119,7 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
   };
 
   if (isLoading) return <Loader />;
+  if (isError) return <p>Failed to load plant. Try again.</p>;
   if (!data) return null;
   const initialValues = {
     speciesId: data.speciesId._id,
@@ -132,7 +147,7 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
         validationSchema={EditPlantValidationSchema}
         onSubmit={handleSubmit}
       >
-        {({ isSubmitting }) => (
+        {({ isSubmitting, dirty, initialValues }) => (
           <Form className={css.modalContent}>
             <header className={css.header}>
               <h1 className={css.title}>Edit plant</h1>
@@ -254,20 +269,22 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
             </svg> */}
                 </li>
                 <li className={css.inputItem}>
-                  <div className={css.frequencyWrapper}>
-                    <label
-                      htmlFor="wateringIntervalDays"
-                      className={css.frequencyInputLabel}
-                    >
-                      WATER EVERY (DAYS)
-                    </label>
-                    <Field
-                      type="number"
-                      id="wateringIntervalDays"
-                      name="wateringFrequencyDays"
-                      placeholder="7"
-                      className={css.frequency}
-                    />
+                  <div className={css.frequencyBlock}>
+                    <div className={css.frequencyWrapper}>
+                      <label
+                        htmlFor="wateringIntervalDays"
+                        className={css.frequencyInputLabel}
+                      >
+                        WATER EVERY (DAYS)
+                      </label>
+                      <Field
+                        type="number"
+                        id="wateringIntervalDays"
+                        name="wateringFrequencyDays"
+                        placeholder="7"
+                        className={css.frequency}
+                      />
+                    </div>
                     <ErrorMessage name="wateringFrequencyDays">
                       {msg => (
                         <div className={css.errorWrapper}>
@@ -297,7 +314,7 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
               </button>
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || (!dirty && !selectedFile)}
                 className={css.saveChangesBtn}
               >
                 {isSubmitting ? 'Saving...' : 'Save changes'}

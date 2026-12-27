@@ -167,6 +167,10 @@
   line-height: 1.5;
   color: #1a1c1a;
 }
+.frequencyBlock {
+  display: flex;
+  flex-direction: column;
+}
 .frequencyWrapper {
   display: flex;
   justify-content: space-between;
@@ -183,7 +187,7 @@
 .frequency {
   border: none;
   background-color: transparent;
-  max-width: 20px;
+  max-width: 50px;
   text-align: right;
   &::-webkit-outer-spin-button,
   &::-webkit-inner-spin-button {

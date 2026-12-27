@@ -6,6 +6,7 @@ import ModalApproveAction from '../../Modals/ModalApproveAction/ModalApproveActi
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { waterPlant } from '@/lib/api/garden';
 import { PlantDetailsResponse } from '@/types/plant';
+import toast from 'react-hot-toast';
 export interface QuickActionsProps {
   id: string;
 }
@@ -14,6 +15,30 @@ export default function QuickActions({ id }: QuickActionsProps) {
   const queryClient = useQueryClient();
   const { isPending, mutate } = useMutation({
     mutationFn: () => waterPlant(id),
+    onMutate: async () => {
+      await queryClient.cancelQueries({
+        queryKey: ['plant', id],
+      });
+      const previousCache = queryClient.getQueryData<PlantDetailsResponse>([
+        'plant',
+        id,
+      ]);
+      queryClient.setQueryData<PlantDetailsResponse>(['plant', id], old => {
+        if (!old) return old;
+        const newRecord = {
+          wateredAt: new Date().toISOString(),
+          _id: crypto.randomUUID(),
+        };
+        return {
+          ...old,
+          wateringLogs: [newRecord, ...old.wateringLogs],
+          nextWateringAt: new Date(
+            Date.now() + old.wateringFrequencyDays * 1000 * 3600 * 24
+          ).toISOString(),
+        };
+      });
+      return { previousCache };
+    },
     onSuccess: data => {
       queryClient.setQueryData<PlantDetailsResponse>(['plant', id], old => {
         if (!old) return old;
@@ -31,6 +56,19 @@ export default function QuickActions({ id }: QuickActionsProps) {
         };
       });
     },
+    onError: (error, plantId, context) => {
+      if (context?.previousCache) {
+        queryClient.setQueryData<PlantDetailsResponse>(
+          ['plant', id],
+          context.previousCache
+        );
+      }
+      toast.error("Couldn't save. Try again");
+    },
+    onSettled: () =>
+      queryClient.invalidateQueries({
+        queryKey: ['plant', id],
+      }),
   });
   return (
     <section className={css.quickActionsSection}>
