@@ -88,6 +88,11 @@ export default function UserCard() {
     queryKey: ['userStats'],
     queryFn: getUserStats,
   });
+  useEffect(() => {
+    if (isError) {
+      toast.error("Couldn't load user stats. Try again");
+    }
+  }, [isError]);
   return (
     <section className={css.userCardSection}>
       <div className="container">

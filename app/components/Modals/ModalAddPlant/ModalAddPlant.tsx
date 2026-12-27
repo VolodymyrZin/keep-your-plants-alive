@@ -68,7 +68,8 @@ export default function ModalAddPlant() {
     formData.append('speciesId', values.speciesId);
     formData.append('nickname', values.nickname);
     formData.append('location', values.location);
-    formData.append('acquiredAt', new Date(values.acquiredAt).toISOString());
+    formData.append('acquiredAt', values.acquiredAt);
+    // formData.append('acquiredAt', new Date(values.acquiredAt).toISOString());
     formData.append(
       'wateringFrequencyDays',
       String(values.wateringFrequencyDays)
@@ -80,11 +81,14 @@ export default function ModalAddPlant() {
     try {
       await addPlant(formData);
       await queryClient.invalidateQueries({ queryKey: ['plants'] });
+      await queryClient.invalidateQueries({ queryKey: ['userStats'] });
       closeModal();
       toast.success('Plant added to your garden');
     } catch (error) {
       console.log(axios.isAxiosError(error) && error.response?.data);
-      if (axios.isAxiosError(error) && !error.response) {
+      if (axios.isAxiosError(error) && error.response?.data.message) {
+        toast.error(error.response.data.message);
+      } else if (axios.isAxiosError(error) && !error.response) {
         toast.error('Unable to connect to the server');
       } else if (axios.isAxiosError(error) && error.response?.status === 400) {
         toast.error('Validation error or missing photo file');
