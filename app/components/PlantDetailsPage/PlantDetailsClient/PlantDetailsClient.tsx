@@ -18,7 +18,7 @@ export interface PlantDetailsClientProps {
 }
 export default function PlantDetailsClient({ id }: PlantDetailsClientProps) {
   const { isLoading, isError, data } = useQuery({
-    queryKey: ['plant', id],
+    queryKey: ['catalogPlant', id],
     queryFn: () => getPlantById(id),
   });
   useEffect(() => {

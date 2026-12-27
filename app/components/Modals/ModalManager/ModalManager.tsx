@@ -18,10 +18,14 @@ export default function ModalManager() {
       modalContent = <ModalAddPlant />;
       break;
     case 'editPlant':
-      if (plantId) modalContent = <ModalEditPlant id={plantId} />;
+      if (plantId) {
+        modalContent = <ModalEditPlant id={plantId} />;
+      }
       break;
     case 'approveAction':
-      modalContent = <ModalApproveAction />;
+      if (plantId) {
+        modalContent = <ModalApproveAction id={plantId} />;
+      }
       break;
     default:
       modalContent = null;

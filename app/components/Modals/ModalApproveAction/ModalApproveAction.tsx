@@ -1,6 +1,36 @@
+'use client';
+import { useModalStore } from '@/store/modalStore';
 import css from './ModalApproveAction.module.css';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { deletePlant } from '@/lib/api/garden';
+import toast from 'react-hot-toast';
+import { useRouter } from 'next/navigation';
+import axios from 'axios';
 
-export default function ModalApproveAction() {
+export interface ModalApproveActionProps {
+  id: string;
+}
+export default function ModalApproveAction({ id }: ModalApproveActionProps) {
+  const queryClient = useQueryClient();
+  const closeModal = useModalStore(state => state.closeModal);
+  const router = useRouter();
+  const { isPending, mutate } = useMutation({
+    mutationFn: () => deletePlant(id),
+    onSuccess: () => {
+      closeModal();
+      queryClient.invalidateQueries({ queryKey: ['plants'] });
+      toast.success('Plant removed from your garden');
+      router.replace('/garden');
+    },
+    onError: error => {
+      console.error(error);
+      if (axios.isAxiosError(error) && error.response?.data.message) {
+        toast.error(error.response?.data.message);
+      } else {
+        toast.error('Error happened during removing the plant. Try again');
+      }
+    },
+  });
   return (
     <div className={css.modalContent}>
       <div className={css.infoBox}>
@@ -17,11 +47,16 @@ export default function ModalApproveAction() {
         </div>
       </div>
       <footer className={css.footer}>
-        <button type="button" className={css.cancelBtn}>
+        <button type="button" onClick={closeModal} className={css.cancelBtn}>
           Cancel
         </button>
-        <button type="button" className={css.removeBtn}>
-          Remove
+        <button
+          type="button"
+          disabled={isPending}
+          onClick={() => mutate()}
+          className={css.removeBtn}
+        >
+          {isPending ? 'Removing...' : 'Remove'}
         </button>
       </footer>
     </div>

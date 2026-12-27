@@ -15,6 +15,7 @@ import {
 } from '@tanstack/react-query';
 import Loader from '../../common/Loader/Loader';
 import { useModalStore } from '@/store/modalStore';
+import Link from 'next/link';
 export default function MyPlants() {
   const [activeFilter, setActiveFilter] = useState<GardenFilter>('all');
   const openModal = useModalStore(state => state.openModal);
@@ -29,6 +30,7 @@ export default function MyPlants() {
     queryFn: () => getPlants(activeFilter),
   });
   const queryClient = useQueryClient();
+
   const { isPending, mutate } = useMutation({
     mutationFn: waterPlant,
     onSuccess: (data, plantId) => {
@@ -137,49 +139,56 @@ export default function MyPlants() {
             plants.length > 0 &&
             plants.map(plant => (
               <li key={plant._id} className={css.myPlantsItem}>
-                <div className={css.imgWrapper}>
-                  <Image
-                    src={plant.photoUrl}
-                    fill
-                    alt={plant.nickname}
-                    className={css.image}
-                  />
-                </div>
-                <div className={css.plantDetails}>
-                  <div className={css.plantDetailsInfo}>
-                    <div className={css.namesWrapper}>
-                      <h3 className={css.commonName}>{plant.nickname}</h3>
-                      <span className={css.scientificName}>
-                        {plant.speciesName}
-                      </span>
+                <Link href={`/garden/${plant._id}`}>
+                  <div className={css.imgWrapper}>
+                    <Image
+                      src={plant.photoUrl}
+                      fill
+                      sizes=""
+                      loading="eager"
+                      alt={plant.nickname}
+                      className={css.image}
+                    />
+                  </div>
+                  <div className={css.plantDetails}>
+                    <div className={css.plantDetailsInfo}>
+                      <div className={css.namesWrapper}>
+                        <h3 className={css.commonName}>{plant.nickname}</h3>
+                        <span className={css.scientificName}>
+                          {plant.speciesName}
+                        </span>
+                      </div>
+                      <div className={css.healthBadge}>
+                        <span className={css.healthBadgeText}>
+                          {plant.healthStatus.charAt(0).toUpperCase() +
+                            plant.healthStatus.slice(1).replace('_', ' ')}
+                        </span>
+                      </div>
                     </div>
-                    <div className={css.healthBadge}>
-                      <span className={css.healthBadgeText}>
-                        {plant.healthStatus.charAt(0).toUpperCase() +
-                          plant.healthStatus.slice(1).replace('_', ' ')}
-                      </span>
+                    <div className={css.nextWateringWrapper}>
+                      <svg
+                        width={10}
+                        height={12}
+                        aria-hidden="true"
+                        className={css.dropIcon}
+                      >
+                        <use href="sprite.svg#icon-drop" />
+                      </svg>
+                      Next watering: {formatDate(plant.nextWateringAt)}
                     </div>
                   </div>
-                  <div className={css.nextWateringWrapper}>
-                    <svg
-                      width={10}
-                      height={12}
-                      aria-hidden="true"
-                      className={css.dropIcon}
-                    >
-                      <use href="sprite.svg#icon-drop" />
-                    </svg>
-                    Next watering: {formatDate(plant.nextWateringAt)}
-                  </div>
-                  <button
-                    type="button"
-                    disabled={isPending}
-                    onClick={() => mutate(plant._id)}
-                    className={css.markBtn}
-                  >
-                    Mark as watered
-                  </button>
-                </div>
+                </Link>
+                <button
+                  type="button"
+                  disabled={isPending}
+                  onClick={() => {
+                    console.log('clicked', plant._id);
+                    mutate(plant._id);
+                  }}
+                  className={css.markBtn}
+                >
+                  Mark as watered
+                </button>
               </li>
             ))}
           {!isLoading && !isError && plants.length === 0 && <EmptyState />}

@@ -13,6 +13,7 @@ export default function HeroPhoto({ photoUrl }: HeroPhotoProps) {
             width={335}
             height={335}
             alt="Hero photo"
+            preload
             className={css.image}
           />
         </div>

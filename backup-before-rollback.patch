@@ -1,0 +1,231 @@
+diff --git a/app/components/Modals/ModalEditPlant/ModalEditPlant.module.css b/app/components/Modals/ModalEditPlant/ModalEditPlant.module.css
+index 4d2acfd..13df430 100644
+--- a/app/components/Modals/ModalEditPlant/ModalEditPlant.module.css
++++ b/app/components/Modals/ModalEditPlant/ModalEditPlant.module.css
+@@ -282,3 +282,14 @@
+     background-color: #163428;
+   }
+ }
++.error {
++  font-family: 'Plus Jakarta Sans', sans-serif;
++  font-weight: 500;
++  font-size: 12px;
++  line-height: 1.33333;
++  color: #ba1a1a;
++}
++.closeBtn {
++  border: none;
++  background-color: transparent;
++}
+diff --git a/app/components/Modals/ModalEditPlant/ModalEditPlant.tsx b/app/components/Modals/ModalEditPlant/ModalEditPlant.tsx
+index 4fdc2df..937b613 100644
+--- a/app/components/Modals/ModalEditPlant/ModalEditPlant.tsx
++++ b/app/components/Modals/ModalEditPlant/ModalEditPlant.tsx
+@@ -12,6 +12,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
+ import { getPlantById } from '@/lib/api/garden';
+ import Loader from '../../common/Loader/Loader';
+ import type { EditPlantFormValues } from '@/types/plant';
++import { useEffect } from 'react';
+ export interface ModalEditPlantProps {
+   id: string;
+ }
+@@ -19,12 +20,31 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
+   const speciesId = useModalStore(state => state.speciesId);
+   const closeModal = useModalStore(state => state.closeModal);
+   const queryClient = useQueryClient();
++
+   const { data, isError, isLoading } = useQuery({
+     queryKey: ['plant', id],
+     queryFn: () => getPlantById(id),
+   });
+-
+-  const EditPlantValidationSchema = Yup.object().shape({});
++  useEffect(() => {
++    if (isError) {
++      toast.error('Failed to load plant');
++    }
++  }, [isError]);
++  const EditPlantValidationSchema = Yup.object().shape({
++    nickname: Yup.string()
++      .min(1, 'Custom name should be at least 1 characters')
++      .max(40, 'Custom name should be maximum 40 characters')
++      .trim(),
++    speciesId: Yup.string(),
++    location: Yup.string()
++      .min(1, 'Location should be at least 1 characters')
++      .max(40, 'Location should be maximum 40 characters')
++      .trim(),
++    wateringFrequencyDays: Yup.number()
++      .integer()
++      .min(1, 'Enter a number between 1 and 60')
++      .max(60, 'Enter a number between 1 and 60'),
++  });
+   const handleSubmit = async (values: EditPlantFormValues) => {
+     const { photo, ...plantFields } = values;
+     const formData = new FormData();
+@@ -52,18 +72,13 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
+       }
+     }
+   };
+-  if (isLoading) return <Loader />;
+ 
+-  if (isError) {
+-    toast.error('Failed to load plant');
+-    return null;
+-  }
++  if (isLoading) return <Loader />;
+   if (!data) return null;
+   const initialValues = {
+     speciesId: data.speciesId._id,
+     nickname: data.nickname,
+     location: data.location,
+-    acquiredAt: data.acquiredAt,
+     wateringFrequencyDays: data.wateringFrequencyDays,
+     photo: null,
+   };
+@@ -79,15 +94,22 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
+           <Form className={css.modalContent}>
+             <header className={css.header}>
+               <h1 className={css.title}>Edit plant</h1>
+-              <IconX stroke={2} color="#424844" />
++              <button
++                type="button"
++                onClick={closeModal}
++                aria-label="Close modal"
++                className={css.closeBtn}
++              >
++                <IconX stroke={2} color="#424844" />
++              </button>
+             </header>
+             <div className={css.modalForm}>
+               <div className={css.imageBlock}>
+                 <div className={css.imageWrapper}>
+                   <Image
+-                    src="/images/plant.avif"
++                    src={data.photoUrl || '/images/plant.avif'}
+                     fill
+-                    alt="Plant photo"
++                    alt={data.nickname || 'Plant photo'}
+                     className={css.image}
+                   />
+                 </div>
+@@ -148,32 +170,7 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
+                     <option value="snake_plant">Snake Plant</option>
+                   </Field>
+                 </li>
+-                <li className={css.inputItem}>
+-                  <label htmlFor="acquisition_date" className={css.inputLabel}>
+-                    WHEN DID YOU GET IT?
+-                  </label>
+-                  <Field
+-                    type="date"
+-                    id="acquisition_date"
+-                    name="acquiredAt"
+-                    defaultValue=""
+-                    className={css.input}
+-                  />
+-                  <ErrorMessage name="acquiredAt">
+-                    {msg => (
+-                      <div className={css.errorWrapper}>
+-                        <span className={css.error}>{msg}</span>
+-                      </div>
+-                    )}
+-                  </ErrorMessage>
+-                  {/* <IconCalendar
+-              stroke={2}
+-              size={22}
+-              color="#727974"
+-              aria-hidden="true"
+-              className={css.calendarIcon}
+-            /> */}
+-                </li>
++
+                 <li className={css.inputItem}>
+                   <label htmlFor="location" className={css.inputLabel}>
+                     WHERE DOES IT LIVE?
+@@ -236,11 +233,15 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
+               </ul>
+             </div>
+             <footer className={css.footer}>
+-              <button type="button" className={css.cancelBtn}>
++              <button
++                type="button"
++                onClick={closeModal}
++                className={css.cancelBtn}
++              >
+                 Cancel
+               </button>
+               <button
+-                type="button"
++                type="submit"
+                 disabled={isSubmitting}
+                 className={css.saveChangesBtn}
+               >
+diff --git a/app/components/Modals/ModalManager/ModalManager.tsx b/app/components/Modals/ModalManager/ModalManager.tsx
+index 805df00..8429f81 100644
+--- a/app/components/Modals/ModalManager/ModalManager.tsx
++++ b/app/components/Modals/ModalManager/ModalManager.tsx
+@@ -18,7 +18,9 @@ export default function ModalManager() {
+       modalContent = <ModalAddPlant />;
+       break;
+     case 'editPlant':
+-      if (plantId) modalContent = <ModalEditPlant id={plantId} />;
++      if (plantId) {
++        modalContent = <ModalEditPlant id={plantId} />;
++      }
+       break;
+     case 'approveAction':
+       modalContent = <ModalApproveAction />;
+diff --git a/app/components/PlantCardPage/QuickActions/QuickActions.tsx b/app/components/PlantCardPage/QuickActions/QuickActions.tsx
+index 784d337..d287423 100644
+--- a/app/components/PlantCardPage/QuickActions/QuickActions.tsx
++++ b/app/components/PlantCardPage/QuickActions/QuickActions.tsx
+@@ -1,6 +1,12 @@
++'use client';
+ import { IconTrash } from '@tabler/icons-react';
+ import css from './QuickActions.module.css';
+-export default function QuickActions() {
++import { useModalStore } from '@/store/modalStore';
++export interface QuickActionsProps {
++  id: string;
++}
++export default function QuickActions({ id }: QuickActionsProps) {
++  const openModal = useModalStore(state => state.openModal);
+   return (
+     <section className={css.quickActionsSection}>
+       <div className="container">
+@@ -19,7 +25,11 @@ export default function QuickActions() {
+             </button>
+           </li>
+           <li className={css.buttonItem}>
+-            <button type="button" className={css.editInfoBtn}>
++            <button
++              type="button"
++              onClick={() => openModal('editPlant', null, id)}
++              className={css.editInfoBtn}
++            >
+               <svg
+                 width={16}
+                 height={20}
+diff --git a/app/garden/[id]/page.tsx b/app/garden/[id]/page.tsx
+index 22cb053..47e46d9 100644
+--- a/app/garden/[id]/page.tsx
++++ b/app/garden/[id]/page.tsx
+@@ -2,11 +2,15 @@ import PlantHeader from '@/app/components/PlantCardPage/PlantHeader/PlantHeader'
+ import CareJournal from '@/app/components/PlantCardPage/CareJournal/CareJournal';
+ import QuickActions from '@/app/components/PlantCardPage/QuickActions/QuickActions';
+ import css from './page.module.css';
+-export default function Page() {
++export interface PageProps {
++  params: Promise<{ id: string }>;
++}
++export default async function Page({ params }: PageProps) {
++  const { id } = await params;
+   return (
+     <main className={css.main}>
+       <PlantHeader />
+-      <QuickActions />
++      <QuickActions id={id} />
+       <CareJournal />
+     </main>
+   );

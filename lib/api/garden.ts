@@ -25,11 +25,17 @@ export async function addPlant(params: FormData) {
   const { data } = await api.post<AddPlantFormValues>('/garden', params);
   return data;
 }
+export async function deletePlant(id: string): Promise<void> {
+  await api.delete(`/garden/${id}`);
+}
 export async function getPlantById(id: string) {
   const { data } = await api.get<PlantDetailsResponse>(`/garden/${id}`);
   return data;
 }
-export async function updatePlantFields(id: string, body: UpdatePlantFormValues) {
+export async function updatePlantFields(
+  id: string,
+  body: UpdatePlantFormValues
+) {
   const { data } = await api.patch<EditPlantDetailsResponse>(
     `/garden/${id}`,
     body

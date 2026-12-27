@@ -6,37 +6,83 @@ import * as Yup from 'yup';
 import { updatePlantFields, updatePlantPhoto } from '@/lib/api/garden';
 import toast from 'react-hot-toast';
 import axios from 'axios';
-import { useAuthStore } from '@/store/authStore';
 import { useModalStore } from '@/store/modalStore';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getPlantById } from '@/lib/api/garden';
 import Loader from '../../common/Loader/Loader';
 import type { EditPlantFormValues } from '@/types/plant';
+import { useEffect, useState } from 'react';
+import { getPlantSpecies } from '@/lib/api/catalog';
 export interface ModalEditPlantProps {
   id: string;
 }
 export default function ModalEditPlant({ id }: ModalEditPlantProps) {
-  const speciesId = useModalStore(state => state.speciesId);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const closeModal = useModalStore(state => state.closeModal);
   const queryClient = useQueryClient();
+
   const { data, isError, isLoading } = useQuery({
     queryKey: ['plant', id],
     queryFn: () => getPlantById(id),
   });
+  const {
+    data: species,
+    isError: isSpeciesError,
+    isLoading: isSpeciesLoading,
+  } = useQuery({
+    queryKey: ['plantSpecies'],
+    queryFn: getPlantSpecies,
+  });
 
-  const EditPlantValidationSchema = Yup.object().shape({});
-  const handleSubmit = async (values: EditPlantFormValues) => {
-    const { photo, ...plantFields } = values;
-    const formData = new FormData();
-    if (photo) {
-      formData.append('photo', photo);
+  useEffect(() => {
+    if (isError) {
+      toast.error('Failed to load plant');
     }
-    try {
-      if (photo) {
-        await updatePlantPhoto(id, formData);
+  }, [isError]);
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
       }
-      await updatePlantFields(id, plantFields);
-      await queryClient.invalidateQueries({ queryKey: ['plants'] });
+    };
+  }, [previewUrl]);
+
+  useEffect(() => {
+    if (isSpeciesError) {
+      toast.error('Error happened during loading species. Try again');
+    }
+  }, [isSpeciesError]);
+
+  const EditPlantValidationSchema = Yup.object().shape({
+    nickname: Yup.string()
+      .min(1, 'Custom name should be at least 1 characters')
+      .max(40, 'Custom name should be maximum 40 characters')
+      .trim(),
+    speciesId: Yup.string(),
+    location: Yup.string()
+      .min(1, 'Location should be at least 1 characters')
+      .max(40, 'Location should be maximum 40 characters')
+      .trim(),
+    wateringFrequencyDays: Yup.number()
+      .integer()
+      .min(1, 'Enter a number between 1 and 60')
+      .max(60, 'Enter a number between 1 and 60'),
+  });
+
+  const handleSubmit = async (values: EditPlantFormValues) => {
+    const formData = new FormData();
+    let isUpdated = false;
+    try {
+      if (selectedFile) {
+        formData.append('photo', selectedFile);
+        await updatePlantPhoto(id, formData);
+        isUpdated = true;
+      }
+      await updatePlantFields(id, values);
+
+      isUpdated = true;
       closeModal();
       toast.success('Changes saved');
     } catch (error) {
@@ -50,22 +96,33 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
       } else {
         toast.error('Something went wrong.Try again');
       }
+    } finally {
+      if (isUpdated) {
+        await queryClient.invalidateQueries({ queryKey: ['plants'] });
+        await queryClient.invalidateQueries({ queryKey: ['plant', id] });
+      }
     }
   };
-  if (isLoading) return <Loader />;
 
-  if (isError) {
-    toast.error('Failed to load plant');
-    return null;
-  }
+  if (isLoading) return <Loader />;
   if (!data) return null;
   const initialValues = {
     speciesId: data.speciesId._id,
     nickname: data.nickname,
     location: data.location,
-    acquiredAt: data.acquiredAt,
     wateringFrequencyDays: data.wateringFrequencyDays,
-    photo: null,
+  };
+  const handleChangeFile = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0] ?? null;
+    if (file) {
+      const url = URL.createObjectURL(file);
+      setPreviewUrl(url);
+      setSelectedFile(file);
+    } else {
+      setPreviewUrl(null);
+      setSelectedFile(null);
+    }
+    event.currentTarget.value = '';
   };
 
   return (
@@ -79,15 +136,22 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
           <Form className={css.modalContent}>
             <header className={css.header}>
               <h1 className={css.title}>Edit plant</h1>
-              <IconX stroke={2} color="#424844" />
+              <button
+                type="button"
+                onClick={closeModal}
+                aria-label="Close modal"
+                className={css.closeBtn}
+              >
+                <IconX stroke={2} color="#424844" />
+              </button>
             </header>
             <div className={css.modalForm}>
               <div className={css.imageBlock}>
                 <div className={css.imageWrapper}>
                   <Image
-                    src="/images/plant.avif"
+                    src={previewUrl ?? data.photoUrl ?? '/images/plant.avif'}
                     fill
-                    alt="Plant photo"
+                    alt={data.nickname || 'Plant photo'}
                     className={css.image}
                   />
                 </div>
@@ -96,7 +160,13 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
                     <IconUpload stroke={2} size={20} color="#1a1c1a" />
                     Choose file
                   </label>
-                  <input type="file" id="file" className={css.chooseFileBtn} />
+                  <input
+                    type="file"
+                    onChange={handleChangeFile}
+                    accept="image/jpeg,image/png,image/webp"
+                    id="file"
+                    className={css.chooseFileBtn}
+                  />
                   <span className={css.validFormatsFile}>
                     .jpg, .png, .webp
                   </span>
@@ -112,7 +182,6 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
                     id="name"
                     name="nickname"
                     placeholder="e.g. Phyllis"
-                    required
                     className={css.input}
                   />
                   <ErrorMessage name="nickname">
@@ -124,56 +193,39 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
                   </ErrorMessage>
                 </li>
                 <li className={css.inputItem}>
-                  <label htmlFor="select" className={css.inputLabel}>
+                  <label htmlFor="species" className={css.inputLabel}>
                     SPECIES
                   </label>
                   <Field
                     as="select"
                     id="species"
                     name="speciesId"
-                    defaultValue="Select species"
+                    disabled={isSpeciesLoading || isSpeciesError}
                     className={css.select}
                   >
-                    <ErrorMessage name="speciesId">
-                      {msg => (
-                        <div className={css.errorWrapper}>
-                          <span className={css.error}>{msg}</span>
-                        </div>
-                      )}
-                    </ErrorMessage>
-                    <option value="Select species" disabled>
-                      Select species
-                    </option>
-                    <option value="pothos">Pothos</option>
-                    <option value="snake_plant">Snake Plant</option>
+                    {isSpeciesLoading && (
+                      <option disabled>Loading species...</option>
+                    )}
+                    {isSpeciesError && (
+                      <option disabled>Failed to load species</option>
+                    )}
+                    {!isSpeciesLoading &&
+                      !isSpeciesError &&
+                      species?.map(s => (
+                        <option key={s._id} value={s._id}>
+                          {s.commonName}
+                        </option>
+                      ))}
                   </Field>
-                </li>
-                <li className={css.inputItem}>
-                  <label htmlFor="acquisition_date" className={css.inputLabel}>
-                    WHEN DID YOU GET IT?
-                  </label>
-                  <Field
-                    type="date"
-                    id="acquisition_date"
-                    name="acquiredAt"
-                    defaultValue=""
-                    className={css.input}
-                  />
-                  <ErrorMessage name="acquiredAt">
+                  <ErrorMessage name="speciesId">
                     {msg => (
                       <div className={css.errorWrapper}>
                         <span className={css.error}>{msg}</span>
                       </div>
                     )}
                   </ErrorMessage>
-                  {/* <IconCalendar
-              stroke={2}
-              size={22}
-              color="#727974"
-              aria-hidden="true"
-              className={css.calendarIcon}
-            /> */}
                 </li>
+
                 <li className={css.inputItem}>
                   <label htmlFor="location" className={css.inputLabel}>
                     WHERE DOES IT LIVE?
@@ -236,11 +288,15 @@ export default function ModalEditPlant({ id }: ModalEditPlantProps) {
               </ul>
             </div>
             <footer className={css.footer}>
-              <button type="button" className={css.cancelBtn}>
+              <button
+                type="button"
+                onClick={closeModal}
+                className={css.cancelBtn}
+              >
                 Cancel
               </button>
               <button
-                type="button"
+                type="submit"
                 disabled={isSubmitting}
                 className={css.saveChangesBtn}
               >

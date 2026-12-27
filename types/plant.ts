@@ -66,9 +66,7 @@ export interface EditPlantFormValues {
   nickname: string;
   speciesId: string;
   location: string;
-  acquiredAt: string;
   wateringFrequencyDays: number;
-  photo: File | null;
 }
 
 export interface WateringResponse {
@@ -145,6 +143,6 @@ export interface PlantInfo {
   image: string;
   updatedAt: string;
 }
-export interface UpdatePlantPhotoResponse{
-    photoUrl: string
+export interface UpdatePlantPhotoResponse {
+  photoUrl: string;
 }

@@ -4,7 +4,10 @@ import {
   IconSunFilled,
 } from '@tabler/icons-react';
 import css from './CareJournal.module.css';
-export default function CareJournal() {
+export interface CareJournalProps {
+  id: string;
+}
+export default function CareJournal({ id }: CareJournalProps) {
   return (
     <section className={css.careJournalSection}>
       <div className="container">
