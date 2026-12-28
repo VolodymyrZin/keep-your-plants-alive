@@ -1,3 +1,4 @@
+'use client';
 import {
   IconCircle,
   IconPlaystationCircleFilled,
@@ -5,7 +6,68 @@ import {
   IconX,
 } from '@tabler/icons-react';
 import css from './PlantFilters.module.css';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
+export type FilterParam =
+  | 'light'
+  | 'wateringFrequency'
+  | 'toxicToPets'
+  | 'difficulty'
+  | 'sortBy';
+
 export default function PlantFilters() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const search = searchParams.get('search');
+  const light = searchParams.get('light');
+  const wateringFrequency = searchParams.get('wateringFrequency');
+  const toxicToPets = searchParams.get('toxicToPets');
+  const difficulty = searchParams.get('difficulty');
+  const sortBy = searchParams.get('sortBy');
+
+  const [searchValue, setSearchValue] = useState(search ?? '');
+
+  const handleFilterChange = (
+    event: React.ChangeEvent<HTMLInputElement>,
+    typeFilter: FilterParam
+  ) => {
+    const params = new URLSearchParams(searchParams.toString());
+    const value = event.target.value;
+    if (value) {
+      params.set(typeFilter, value);
+    } else {
+      params.delete(typeFilter);
+    }
+    const query = params.toString();
+    if (query) {
+      router.replace(`${pathname}?${query}`);
+    } else {
+      router.replace(`${pathname}`);
+    }
+  };
+  useEffect(() => {
+    const copySearchParams = new URLSearchParams(searchParams.toString());
+    const id = setTimeout(() => {
+      if (searchValue) {
+        copySearchParams.set('search', searchValue);
+      } else {
+        copySearchParams.delete('search');
+      }
+      const query = copySearchParams.toString();
+      if (query) {
+        router.replace(`${pathname}?${query}`);
+      } else {
+        router.replace(`${pathname}`);
+      }
+    }, 500);
+    return () => clearTimeout(id);
+  }, [searchValue, searchParams, pathname, router]);
+  const handleClearFilters = () => {
+    setSearchValue('');
+    router.replace(`${pathname}`);
+  };
   return (
     <section className={css.plantFiltersSection}>
       <div className="container">
@@ -23,6 +85,10 @@ export default function PlantFilters() {
                 id="search"
                 placeholder="Search by name..."
                 name="search"
+                value={searchValue}
+                onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                  setSearchValue(event.target.value)
+                }
                 className={css.plantFiltersInput}
               />
               <IconSearch
@@ -41,12 +107,15 @@ export default function PlantFilters() {
                     id="any_light"
                     name="light"
                     value=""
-                    defaultChecked
+                    onChange={event => handleFilterChange(event, 'light')}
+                    checked={light === '' || light === null}
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
                   <label
                     htmlFor="any_light"
-                    className={`${css.plantFiltersLabel} ${css.active}`}
+                    className={`${css.plantFiltersLabel} ${
+                      light === '' || light === null ? css.active : ''
+                    }`}
                   >
                     Any light
                   </label>
@@ -56,10 +125,15 @@ export default function PlantFilters() {
                     type="radio"
                     id="full_sun"
                     name="light"
+                    checked={light === 'full_sun'}
                     value="full_sun"
+                    onChange={event => handleFilterChange(event, 'light')}
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
-                  <label htmlFor="full_sun" className={css.plantFiltersLabel}>
+                  <label
+                    htmlFor="full_sun"
+                    className={`${css.plantFiltersLabel} ${light === 'full_sun' ? css.active : ''}`}
+                  >
                     Full sun
                   </label>
                 </div>
@@ -68,12 +142,14 @@ export default function PlantFilters() {
                     type="radio"
                     id="bright_indirect"
                     name="light"
+                    checked={light === 'bright_indirect'}
                     value="bright_indirect"
+                    onChange={event => handleFilterChange(event, 'light')}
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
                   <label
                     htmlFor="bright_indirect"
-                    className={css.plantFiltersLabel}
+                    className={`${css.plantFiltersLabel} ${light === 'bright_indirect' ? css.active : ''}`}
                   >
                     Bright indirect
                   </label>
@@ -83,10 +159,15 @@ export default function PlantFilters() {
                     type="radio"
                     id="low_light"
                     name="light"
+                    checked={light === 'low_light'}
                     value="low_light"
+                    onChange={event => handleFilterChange(event, 'light')}
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
-                  <label htmlFor="low_light" className={css.plantFiltersLabel}>
+                  <label
+                    htmlFor="low_light"
+                    className={`${css.plantFiltersLabel} ${light === 'low_light' ? css.active : ''}`}
+                  >
                     Low light
                   </label>
                 </div>
@@ -100,13 +181,18 @@ export default function PlantFilters() {
                     type="radio"
                     id="any_frequency"
                     name="wateringFrequency"
-                    defaultChecked
+                    checked={
+                      wateringFrequency === '' || wateringFrequency === null
+                    }
                     value=""
+                    onChange={event =>
+                      handleFilterChange(event, 'wateringFrequency')
+                    }
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
                   <label
                     htmlFor="any_frequency"
-                    className={`${css.plantFiltersLabel} ${css.active}`}
+                    className={`${css.plantFiltersLabel} ${wateringFrequency === '' || wateringFrequency === null ? css.active : ''}`}
                   >
                     Any frequency
                   </label>
@@ -116,10 +202,17 @@ export default function PlantFilters() {
                     type="radio"
                     id="daily"
                     name="wateringFrequency"
+                    checked={wateringFrequency === 'daily'}
                     value="daily"
+                    onChange={event =>
+                      handleFilterChange(event, 'wateringFrequency')
+                    }
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
-                  <label htmlFor="daily" className={css.plantFiltersLabel}>
+                  <label
+                    htmlFor="daily"
+                    className={`${css.plantFiltersLabel} ${wateringFrequency === 'daily' ? css.active : ''}`}
+                  >
                     Daily
                   </label>
                 </div>
@@ -128,10 +221,17 @@ export default function PlantFilters() {
                     type="radio"
                     id="weekly"
                     name="wateringFrequency"
+                    checked={wateringFrequency === 'weekly'}
                     value="weekly"
+                    onChange={event =>
+                      handleFilterChange(event, 'wateringFrequency')
+                    }
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
-                  <label htmlFor="weekly" className={css.plantFiltersLabel}>
+                  <label
+                    htmlFor="weekly"
+                    className={`${css.plantFiltersLabel} ${wateringFrequency === 'weekly' ? css.active : ''}`}
+                  >
                     Weekly
                   </label>
                 </div>
@@ -140,10 +240,17 @@ export default function PlantFilters() {
                     type="radio"
                     id="bi_weekly"
                     name="wateringFrequency"
+                    checked={wateringFrequency === 'bi_weekly'}
                     value="bi_weekly"
+                    onChange={event =>
+                      handleFilterChange(event, 'wateringFrequency')
+                    }
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
-                  <label htmlFor="bi_weekly" className={css.plantFiltersLabel}>
+                  <label
+                    htmlFor="bi_weekly"
+                    className={`${css.plantFiltersLabel} ${wateringFrequency === 'bi_weekly' ? css.active : ''}`}
+                  >
                     Bi-weekly
                   </label>
                 </div>
@@ -152,10 +259,17 @@ export default function PlantFilters() {
                     type="radio"
                     id="monthly"
                     name="wateringFrequency"
+                    checked={wateringFrequency === 'monthly'}
                     value="monthly"
+                    onChange={event =>
+                      handleFilterChange(event, 'wateringFrequency')
+                    }
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
-                  <label htmlFor="monthly" className={css.plantFiltersLabel}>
+                  <label
+                    htmlFor="monthly"
+                    className={`${css.plantFiltersLabel} ${wateringFrequency === 'monthly' ? css.active : ''}`}
+                  >
                     Monthly
                   </label>
                 </div>
@@ -169,13 +283,14 @@ export default function PlantFilters() {
                     type="radio"
                     id="any"
                     name="toxicToPets"
-                    defaultChecked
+                    checked={toxicToPets === '' || toxicToPets === null}
                     value=""
+                    onChange={event => handleFilterChange(event, 'toxicToPets')}
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
                   <label
                     htmlFor="any"
-                    className={`${css.plantFiltersLabel} ${css.active}`}
+                    className={`${css.plantFiltersLabel} ${toxicToPets === '' || toxicToPets === null ? css.active : ''}`}
                   >
                     Any
                   </label>
@@ -185,12 +300,14 @@ export default function PlantFilters() {
                     type="radio"
                     id="safe_for_pets"
                     name="toxicToPets"
+                    checked={toxicToPets === 'false'}
                     value="false"
+                    onChange={event => handleFilterChange(event, 'toxicToPets')}
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
                   <label
                     htmlFor="safe_for_pets"
-                    className={css.plantFiltersLabel}
+                    className={`${css.plantFiltersLabel} ${toxicToPets === 'false' ? css.active : ''}`}
                   >
                     Safe for pets
                   </label>
@@ -200,12 +317,14 @@ export default function PlantFilters() {
                     type="radio"
                     id="toxic_to_pets"
                     name="toxicToPets"
+                    checked={toxicToPets === 'true'}
                     value="true"
+                    onChange={event => handleFilterChange(event, 'toxicToPets')}
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
                   <label
                     htmlFor="toxic_to_pets"
-                    className={css.plantFiltersLabel}
+                    className={`${css.plantFiltersLabel} ${toxicToPets === 'true' ? css.active : ''}`}
                   >
                     Toxic to pets
                   </label>
@@ -220,13 +339,14 @@ export default function PlantFilters() {
                     type="radio"
                     id="any_level"
                     name="difficulty"
-                    defaultChecked
+                    checked={difficulty === '' || difficulty === null}
                     value=""
+                    onChange={event => handleFilterChange(event, 'difficulty')}
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
                   <label
                     htmlFor="any_level"
-                    className={`${css.plantFiltersLabel} ${css.active}`}
+                    className={`${css.plantFiltersLabel} ${difficulty === '' || difficulty === null ? css.active : ''}`}
                   >
                     Any level
                   </label>
@@ -236,10 +356,15 @@ export default function PlantFilters() {
                     type="radio"
                     id="easy"
                     name="difficulty"
+                    checked={difficulty === 'easy'}
                     value="easy"
+                    onChange={value => handleFilterChange(value, 'difficulty')}
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
-                  <label htmlFor="easy" className={css.plantFiltersLabel}>
+                  <label
+                    htmlFor="easy"
+                    className={`${css.plantFiltersLabel} ${difficulty === 'easy' ? css.active : ''}`}
+                  >
                     Easy
                   </label>
                 </div>
@@ -248,10 +373,15 @@ export default function PlantFilters() {
                     type="radio"
                     id="medium"
                     name="difficulty"
+                    checked={difficulty === 'medium'}
                     value="medium"
+                    onChange={value => handleFilterChange(value, 'difficulty')}
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
-                  <label htmlFor="medium" className={css.plantFiltersLabel}>
+                  <label
+                    htmlFor="medium"
+                    className={`${css.plantFiltersLabel} ${difficulty === 'medium' ? css.active : ''}`}
+                  >
                     Medium
                   </label>
                 </div>
@@ -260,10 +390,15 @@ export default function PlantFilters() {
                     type="radio"
                     id="hard"
                     name="difficulty"
+                    checked={difficulty === 'hard'}
                     value="hard"
+                    onChange={value => handleFilterChange(value, 'difficulty')}
                     className={`${css.plantFiltersRadio} visuallyHidden`}
                   />
-                  <label htmlFor="hard" className={css.plantFiltersLabel}>
+                  <label
+                    htmlFor="hard"
+                    className={`${css.plantFiltersLabel} ${difficulty === 'hard' ? css.active : ''}`}
+                  >
                     Hard
                   </label>
                 </div>
@@ -277,8 +412,9 @@ export default function PlantFilters() {
                     type="radio"
                     id="sort_difficulty"
                     name="sortBy"
-                    value="difficulty"
-                    defaultChecked
+                    checked={sortBy === 'difficulty' || sortBy === null}
+                    value=""
+                    onChange={event => handleFilterChange(event, 'sortBy')}
                     className={`${css.plantFiltersRadio} ${css.sortBy} visuallyHidden`}
                   />
                   <label
@@ -299,6 +435,8 @@ export default function PlantFilters() {
                     id="sort_popularity"
                     name="sortBy"
                     value="popularity"
+                    checked={sortBy === 'popularity'}
+                    onChange={event => handleFilterChange(event, 'sortBy')}
                     className={`${css.plantFiltersRadio} ${css.sortBy} visuallyHidden`}
                   />
                   <label
@@ -316,7 +454,11 @@ export default function PlantFilters() {
               </fieldset>
             </li>
             <li className={css.filtersItem}>
-              <button type="button" className={css.clearFiltersBtn}>
+              <button
+                type="button"
+                onClick={handleClearFilters}
+                className={css.clearFiltersBtn}
+              >
                 <IconX stroke={2} size={16} color="#964824" />
                 <span className={css.clearFiltersText}>Clear filters</span>
               </button>
