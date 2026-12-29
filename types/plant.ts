@@ -1,6 +1,17 @@
 export type HealthStatus = 'healthy' | 'needs_attention' | 'critical';
-
 export type GardenFilter = 'all' | 'today' | 'soon';
+
+export type LightType = 'full_sun' | 'bright_indirect' | 'low_light';
+export type DifficultyType = 'easy' | 'medium' | 'hard';
+export type HumidityType = 'low' | 'medium' | 'high';
+export type WateringFrequencyType =
+  | 'daily'
+  | 'weekly'
+  | 'bi_weekly'
+  | 'monthly';
+export type SortByType = 'difficulty' | 'popularity';
+export type ToxicToPets = 'true' | 'false';
+
 export interface Plant {
   _id: string;
   userId: string;
@@ -145,4 +156,40 @@ export interface PlantInfo {
 }
 export interface UpdatePlantPhotoResponse {
   photoUrl: string;
+}
+
+export interface PlantsCatalogResponse {
+  plants: PlantCatalogResponse[];
+  totalPages: number;
+  currentPage: number;
+  totalItems: number;
+}
+export interface PlantCatalogResponse {
+  _id: string;
+  scientificName: string;
+  commonName: string;
+  photoUrl: string;
+  description: string;
+  light: LightType;
+  wateringFrequency: WateringFrequencyType;
+  wateringFrequencyDays: number;
+  toxicToPets: boolean;
+  difficulty: DifficultyType;
+  temperatureMin: number;
+  temperatureMax: number;
+  humidity: HumidityType;
+  soilType: string;
+  popularityCount: number;
+  feedbacksId: string[];
+  image: string;
+}
+export interface PlantsCatalogParams {
+  search?: string;
+  light?: LightType;
+  wateringFrequency?: WateringFrequencyType;
+  toxicToPets?: boolean;
+  difficulty?: DifficultyType;
+  sortBy?: SortByType;
+  page: number;
+  limit: number;
 }

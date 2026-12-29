@@ -59,12 +59,21 @@
   border-radius: 9999px;
   padding-block: 3px;
   padding-inline: 12px;
-  background: #e9e8e5;
+  background: #d4e9c4;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 500;
   font-size: 12px;
   line-height: 1.33333;
   color: #424844;
+  z-index: 11;
+  &.medium {
+    color: #76300d;
+    background-color: #fd9a6f;
+  }
+  &.hard {
+    color: #77320e;
+    background-color: #ffdbcd;
+  }
 }
 .plantInfo {
   padding: 24px;
