@@ -26,15 +26,20 @@
   border-radius: 24px;
   background: #fff;
   overflow: hidden;
+
   @media screen and (min-width: 768px) {
     flex-basis: calc((100% - 32px) / 2);
   }
   @media screen and (min-width: 1440px) {
     flex-basis: calc((100% - 64px) / 3);
+    &:only-child {
+      flex-basis: 100%;
+    }
   }
 }
 .imageWrapper {
   position: relative;
+  aspect-ratio: 1/1;
   @media screen and (min-width: 768px) {
     overflow: hidden;
     width: 326px;

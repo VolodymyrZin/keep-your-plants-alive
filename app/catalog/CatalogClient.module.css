@@ -1,0 +1,25 @@
+.catalogContent {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  @media screen and (min-width: 1440px) {
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+}
+.plantsContent {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  @media screen and (min-width: 1440px) {
+    flex-direction: row;
+  }
+}
+.attention {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.55556;
+  color: #424844;
+  text-align: center;
+}

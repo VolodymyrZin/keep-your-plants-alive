@@ -1,6 +1,19 @@
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import css from './Pagination.module.css';
-export default function Pagination() {
+export interface PaginationProps {
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+}
+export default function Pagination({
+  currentPage,
+  totalPages,
+  onPageChange,
+}: PaginationProps) {
+  const pages = Array.from(
+    { length: Math.min(3, totalPages) },
+    (_, index) => index + 1
+  );
   return (
     <section className={css.paginationSection}>
       <div className="container">
@@ -14,31 +27,44 @@ export default function Pagination() {
               <IconChevronLeft stroke={2} size={18} />
             </button>
           </li>
-          <li className={css.paginationItem}>
-            <button
-              type="button"
-              aria-current="page"
-              className={`${css.paginationBtn} ${css.activePage}`}
-            >
-              1
-            </button>
-          </li>
-          <li className={css.paginationItem}>
-            <button type="button" className={css.paginationBtn}>
-              2
-            </button>
-          </li>
-          <li className={css.paginationItem}>
-            <button type="button" className={css.paginationBtn}>
-              3
-            </button>
-          </li>
-          <li className={css.paginationItem}>...</li>
-          <li className={css.paginationItem}>
-            <button type="button" className={css.paginationBtn}>
-              7
-            </button>
-          </li>
+          {totalPages <= 3 ? (
+            pages.map(page => (
+              <li key={page} className={css.paginationItem}>
+                <button
+                  type="button"
+                  onClick={() => onPageChange(page)}
+                  aria-current={currentPage === page ? 'page' : undefined}
+                  className={`${css.paginationBtn} ${currentPage === page ? css.activePage : ''}`}
+                >
+                  {page}
+                </button>
+              </li>
+            ))
+          ) : (
+            <>
+              {pages.map(page => (
+                <li key={page} className={css.paginationItem}>
+                  <button
+                    type="button"
+                    aria-current={currentPage === page ? 'page' : undefined}
+                    className={`${css.paginationBtn} ${currentPage === page ? css.activePage : ''}`}
+                  >
+                    {page}
+                  </button>
+                </li>
+              ))}
+              <li className={css.paginationItem}>...</li>
+
+              <li className={css.paginationItem}>
+                <button
+                  type="button"
+                  className={`${css.paginationBtn} ${currentPage === totalPages ? css.activePage : ''}`}
+                >
+                  {totalPages}
+                </button>
+              </li>
+            </>
+          )}
           <li className={css.paginationItem}>
             <button
               type="button"
