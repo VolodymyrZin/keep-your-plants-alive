@@ -101,7 +101,7 @@ After successful registration or login, users are redirected to `/garden`.
 
 The application uses the Plant Care API:
 
-`https://plant-care.b.goit.study`
+[Plant Care API](https://plant-care.b.goit.study)
 
 Main API resources:
 
@@ -176,7 +176,8 @@ General deployment steps:
 5. Verify authentication, API requests, and protected routes in the production
    environment.
 
-**Live demo:** [Add deployment URL]
+**Live demo:**
+[Keep your plants alive](https://keep-your-plants-alive.vercel.app/)
 
 ## Responsive design
 

@@ -1,0 +1,101 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  width: 100%;
+  min-height: 60vh;
+  padding: 40px 24px;
+  margin: auto;
+
+  color: #163428;
+  text-align: center;
+  background: transparent;
+}
+
+.statusCode {
+  margin: 0;
+  font-family: 'Literata', serif;
+  font-size: 72px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #163428;
+}
+
+.statusTitle {
+  margin: 0;
+  font-family: 'Literata', serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.28571;
+  color: #163428;
+}
+
+.statusText {
+  max-width: 360px;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #424844;
+}
+
+.goHomeLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 160px;
+  margin-top: 8px;
+  padding-block: 10px;
+  padding-inline: 24px;
+
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #a5b997;
+  text-decoration: none;
+
+  background-color: #384a2f;
+  border: none;
+  border-radius: 9999px;
+
+  transition: background-color 0.3s ease-in-out;
+}
+
+.goHomeLink:hover,
+.goHomeLink:focus-visible {
+  background-color: #255542;
+}
+
+.goHomeLink:active {
+  background-color: #163428;
+}
+
+.goHomeLink:focus-visible {
+  outline: 2px solid #255542;
+  outline-offset: 4px;
+}
+
+@media screen and (min-width: 768px) {
+  .wrapper {
+    min-height: 60vh;
+    gap: 20px;
+  }
+
+  .statusCode {
+    font-size: 96px;
+  }
+
+  .statusTitle {
+    font-size: 32px;
+  }
+
+  .statusText {
+    font-size: 18px;
+  }
+}
