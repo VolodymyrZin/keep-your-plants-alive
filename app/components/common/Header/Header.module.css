@@ -82,8 +82,12 @@
     font-weight: 400;
     font-size: 16px;
     line-height: 1.5;
-    color: #163428;
-    border-bottom: 2px solid #163428;
+    color: #424844;
+
+    &.activeLink {
+      color: #163428;
+      border-bottom: 2px solid #163428;
+    }
   }
 }
 

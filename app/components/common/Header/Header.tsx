@@ -4,8 +4,11 @@ import Image from 'next/image';
 import Logo from '../Logo/Logo';
 import css from './Header.module.css';
 import { useAuthStore } from '@/store/authStore';
+import { usePathname } from 'next/navigation';
 export default function Header() {
   const user = useAuthStore(state => state.user);
+  const pathname = usePathname();
+
   return (
     <header className={css.header}>
       <div className="container">
@@ -14,12 +17,18 @@ export default function Header() {
           <nav className={css.nav}>
             <ul className={css.navList}>
               <li className={css.navItem}>
-                <Link href="/" className={css.navLink}>
+                <Link
+                  href="/"
+                  className={`${css.navLink} ${pathname === '/' ? css.activeLink : ''}`}
+                >
                   Home
                 </Link>
               </li>
               <li className={css.navItem}>
-                <Link href="/catalog" className={css.navLink}>
+                <Link
+                  href="/catalog"
+                  className={`${css.navLink} ${pathname === '/catalog' ? css.activeLink : ''}`}
+                >
                   Catalog
                 </Link>
               </li>

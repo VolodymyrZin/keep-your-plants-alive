@@ -23,7 +23,9 @@ import toast from 'react-hot-toast';
 export default function CatalogClient() {
   const router = useRouter();
   const pathname = usePathname();
+
   const searchParams = useSearchParams();
+
   const copySearchParams = new URLSearchParams(searchParams.toString());
 
   const page = Number(copySearchParams.get('page') ?? 1);
@@ -92,8 +94,15 @@ export default function CatalogClient() {
   const handleChoosePage = (page: number) => {
     const copySearchParams = new URLSearchParams(searchParams.toString());
     copySearchParams.set('page', String(page));
-    const newUrl = `${pathname}${copySearchParams.toString()}`;
+    const newUrl = `${pathname}?${copySearchParams.toString()}`;
     router.push(newUrl);
+  };
+  const handleClearFilters = () => {
+    const resetSearchParams = new URLSearchParams();
+    resetSearchParams.set('page', String(1));
+    resetSearchParams.set('limit', String(limit));
+    const resetUrl = `${pathname}?${resetSearchParams.toString()}`;
+    router.push(resetUrl);
   };
   useEffect(() => {
     if (isError) {
@@ -104,7 +113,9 @@ export default function CatalogClient() {
     <>
       {isLoading && <Loader />}
       {isError && <p className={css.attention}>Please, check connection!</p>}
-      {!isLoading && !isError && plants.length === 0 && <EmptyState />}
+      {!isLoading && !isError && plants.length === 0 && (
+        <EmptyState clearFilters={handleClearFilters} />
+      )}
       {!isLoading && !isError && plants.length > 0 && (
         <div className={css.catalogContent}>
           <CatalogIntro />

@@ -1,7 +1,10 @@
 import { IconFilter2, IconSearch, IconX } from '@tabler/icons-react';
 import css from './EmptyState.module.css';
 import Image from 'next/image';
-export default function EmptyState() {
+export interface EmptyStateProps {
+  clearFilters: () => void;
+}
+export default function EmptyState({clearFilters}: EmptyStateProps) {
   return (
     <section className={css.emptyStateSection}>
       <div className="container">
@@ -61,7 +64,11 @@ export default function EmptyState() {
               Try adjusting the filters or clearing the search to find your next
               green companion.
             </p>
-            <button type="button" className={css.clearFiltersBtn}>
+            <button
+              type="button"
+              onClick={clearFilters}
+              className={css.clearFiltersBtn}
+            >
               Clear filters
             </button>
           </div>

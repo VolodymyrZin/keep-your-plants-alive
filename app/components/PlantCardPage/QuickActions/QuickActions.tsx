@@ -2,7 +2,7 @@
 import { IconTrash } from '@tabler/icons-react';
 import css from './QuickActions.module.css';
 import { useModalStore } from '@/store/modalStore';
-import ModalApproveAction from '../../Modals/ModalApproveAction/ModalApproveAction';
+
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { waterPlant } from '@/lib/api/garden';
 import { PlantDetailsResponse } from '@/types/plant';
@@ -46,13 +46,6 @@ export default function QuickActions({ id }: QuickActionsProps) {
         return {
           ...old,
           nextWateringAt: data.nextWateringAt,
-          wateringLogs: [
-            {
-              wateredAt: new Date().toISOString(),
-              _id: crypto.randomUUID(),
-            },
-            ...old.wateringLogs,
-          ],
         };
       });
     },

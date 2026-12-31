@@ -36,8 +36,10 @@ export default function PlantFilters() {
     const params = new URLSearchParams(searchParams.toString());
     const value = event.target.value;
     if (value) {
+      params.set('page', '1');
       params.set(typeFilter, value);
     } else {
+      params.set('page', '1');
       params.delete(typeFilter);
     }
     const query = params.toString();
@@ -48,11 +50,16 @@ export default function PlantFilters() {
     }
   };
   useEffect(() => {
+    if (searchValue === (searchParams.get('search') ?? '')) {
+      return;
+    }
     const copySearchParams = new URLSearchParams(searchParams.toString());
     const id = setTimeout(() => {
       if (searchValue) {
+        copySearchParams.set('page', '1');
         copySearchParams.set('search', searchValue);
       } else {
+        copySearchParams.set('page', '1');
         copySearchParams.delete('search');
       }
       const query = copySearchParams.toString();

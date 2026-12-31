@@ -1,6 +1,11 @@
+'use client';
 import Link from 'next/link';
 import css from './HeroBanner.module.css';
+import { useAuthStore } from '@/store/authStore';
+import Loader from '../../common/Loader/Loader';
 export default function HeroBanner() {
+  const user = useAuthStore(state => state.user);
+  const isCheckingAuth = useAuthStore(state => state.isCheckingAuth);
   return (
     <section className={css.heroSection}>
       <div className="container">
@@ -11,9 +16,16 @@ export default function HeroBanner() {
             and knowledge to help your botanical friends flourish, one drop at a
             time.
           </p>
-          <Link href="/register" className={css.heroRef}>
-            START YOUR GARDEN
-          </Link>
+          {isCheckingAuth ? (
+            <Loader />
+          ) : (
+            <Link
+              href={!user ? '/register' : '/garden'}
+              className={css.heroRef}
+            >
+              {user ? 'GO TO MY GARDEN' : 'START YOUR GARDEN'}
+            </Link>
+          )}
         </div>
       </div>
     </section>
