@@ -198,3 +198,8 @@ The application follows a mobile-first approach and supports:
 
 This project was created for educational purposes as part of a GoIT Fullstack
 development course.
+
+## Project Documentation
+
+- [Figma Design](https://www.figma.com/design/0PAPjNFzXeOMz58TYCir0t/UX-UI-Specification-%E2%80%94-Plant-Care?node-id=0-1&t=8SEfwhuGiYsYtVEn-1)
+- Technical Specification: provided in GoIT homework materials.
