@@ -5,7 +5,7 @@ export interface ErrorProps {
   error: Error & { digest?: string };
   reset: () => void;
 }
-export default function Error({ error, reset }: ErrorProps) {
+export default function Error({ reset }: ErrorProps) {
   return (
     <div className={css.wrapper}>
       <IconInfoCircle stroke={2} />

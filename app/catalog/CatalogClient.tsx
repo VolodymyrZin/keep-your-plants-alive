@@ -79,7 +79,7 @@ export default function CatalogClient() {
   };
 
   const {
-    data: { plants, totalPages, currentPage, totalItems } = {
+    data: { plants, totalPages, currentPage } = {
       plants: [],
       totalPages: 0,
       currentPage: 1,
